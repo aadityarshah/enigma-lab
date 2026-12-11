@@ -1,0 +1,9 @@
+{
+  "name": "recovering-rotor-wirings",
+  "private": true,
+  "type": "module",
+  "description": "Interactive explanation of recovering Enigma rotor wirings from doubled indicators",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

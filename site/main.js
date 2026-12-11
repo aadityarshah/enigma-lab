@@ -1,0 +1,196 @@
+import { size } from "./lib/machines.js";
+import { REFS, CHAPTER_REFS } from "./data/refs.js";
+import { IDEAS } from "./data/ideas.js";
+import { mountLesson2 } from "./lessons/ch2.js";
+
+import { JOURNEYS } from "./lessons/journeys.js";
+const LESSONS = { ch2: mountLesson2, ...JOURNEYS };
+import { mountCh1 } from "./chapters/ch1.js";
+import { mountCh2 } from "./chapters/ch2.js";
+import { mountCh3 } from "./chapters/ch3.js";
+import { mountRotorChapter } from "./chapters/ch4.js";
+import { mountCh6 } from "./chapters/ch6.js";
+import { mountCh7 } from "./chapters/ch7.js";
+import { mountCh8 } from "./chapters/ch8.js";
+import { mountCh9 } from "./chapters/ch9.js";
+import { mountCh10 } from "./chapters/ch10.js";
+
+const mounts = {
+  ch1: mountCh1, ch2: mountCh2, ch3: mountCh3,
+  ch4: (el) => mountRotorChapter(el, { month: "sep" }),
+  ch5: (el) => mountRotorChapter(el, { month: "oct" }),
+  ch6: mountCh6, ch7: mountCh7, ch8: mountCh8, ch9: mountCh9, ch10: mountCh10,
+};
+const mounted = new Set();
+const chapters = [...document.querySelectorAll(".chapter")];
+const nav = document.getElementById("nav");
+const cards = document.getElementById("cards");
+
+chapters.forEach((sec, i) => {
+  const a = document.createElement("a");
+  a.href = "#" + sec.id; a.title = sec.dataset.title; a.innerHTML = `<b>${i + 1}</b><span>${sec.dataset.title}</span>`;
+  nav.appendChild(a);
+  const c = document.createElement("a");
+  c.className = "card"; c.href = "#" + sec.id;
+  c.innerHTML = `<span class="num">Chapter ${i + 1}</span><b>${sec.dataset.title}</b><span>${sec.dataset.blurb}</span>`;
+  cards.appendChild(c);
+  // The idea in plain words, above the interactive.
+  const ideaData = IDEAS[sec.id];
+  if (ideaData) {
+    const box = document.createElement("div");
+    box.className = "idea";
+    const flow = (ideaData.flow || []).map((t) => `<span class="tok">${t}</span>`).join('<span class="farr">&rarr;</span>');
+    box.innerHTML = `<h4>The idea</h4><p>${ideaData.idea}</p><div class="flow ui">${flow}</div><details><summary>Nuances and caveats</summary>${ideaData.nuances}</details>`;
+    sec.insertBefore(box, sec.querySelector(".mount"));
+  }
+  // Further reading for this chapter.
+  const items = (CHAPTER_REFS[sec.id] || []).map(([k, why]) => {
+    const r = REFS[k];
+    const cite = r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.cite}</a>` : r.cite;
+    return `<li>${r.ours ? '<span class="tag">ours</span> ' : ""}${cite}<span class="why">${why}</span></li>`;
+  }).join("");
+  const aside = document.createElement("aside");
+  aside.className = "refs";
+  aside.innerHTML = `<h4>Read more</h4><ul>${items}</ul>`;
+  sec.appendChild(aside);
+  // Previous / next links.
+  const pager = document.createElement("div");
+  pager.className = "pager";
+  const prev = chapters[i - 1], next = chapters[i + 1];
+  pager.innerHTML = (prev ? `<a href="#${prev.id}"><small>Previous</small>&larr; ${prev.dataset.title}</a>` : `<a href="#"><small>Back to</small>&larr; Contents</a>`) +
+    (next ? `<a href="#${next.id}" style="text-align:right"><small>Next</small>${next.dataset.title} &rarr;</a>` : `<a href="#" style="text-align:right"><small>Back to</small>Contents &rarr;</a>`);
+  sec.appendChild(pager);
+});
+
+const all = document.getElementById("allrefs");
+all.innerHTML = Object.values(REFS).map((r) => `<li>${r.ours ? '<span class="tag">ours</span> ' : ""}${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.cite}</a>` : r.cite}<span class="why">${r.note}</span></li>`).join("");
+
+function paintProgress() {
+  cards.querySelectorAll(".card").forEach((c) => {
+    const id = c.getAttribute("href").slice(1);
+    c.classList.toggle("finished", localStorage.getItem(`lesson-${id}-finished`) === "1");
+  });
+}
+
+function route() {
+  paintProgress();
+  const id = location.hash.slice(1) || "home";
+  const page = document.getElementById(id) || document.getElementById("home");
+  document.querySelectorAll(".page").forEach((p) => p.classList.toggle("show", p === page));
+  nav.querySelectorAll("a").forEach((a) => a.classList.toggle("here", a.hash === "#" + page.id));
+  if (page.id in LESSONS && page.querySelector(".journey") && !mounted.has(page.id)) {
+    mounted.add(page.id);
+    LESSONS[page.id](page.querySelector(".journey"));
+  } else if (page.id in mounts && !(page.id in LESSONS) && !mounted.has(page.id)) {
+    mounted.add(page.id);
+    mounts[page.id](page.querySelector(".mount"));
+  }
+  window.scrollTo(0, 0);
+  document.title = (page.dataset.title ? page.dataset.title + " · " : "") + "Recovering Enigma rotor wirings";
+}
+window.addEventListener("hashchange", route);
+
+document.querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".switch button").forEach((x) => x.classList.toggle("on", x === b));
+  size.set(Number(b.dataset.n));
+}));
+
+route();
+
+// Theme: auto / light / dark, remembered.
+const themeBtn = document.getElementById("theme");
+const THEMES = ["auto", "light", "dark"], LABEL = { auto: "Auto", light: "\u2600 Light", dark: "\u263E Dark" };
+function applyTheme(t) {
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  themeBtn.textContent = LABEL[t];
+}
+let theme = localStorage.getItem("theme") || "auto";
+applyTheme(theme);
+themeBtn.addEventListener("click", () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; localStorage.setItem("theme", theme); applyTheme(theme); });
+
+
+// ---- Steps: each chapter's panels are shown one at a time, with a progress bar and Back / Next. ----
+function setupSteps(sec) {
+  const mount = sec.querySelector(".mount");
+  const bar = document.createElement("div"); bar.className = "stepbar"; sec.insertBefore(bar, mount);
+  const nav = document.createElement("div"); nav.className = "stepnav"; mount.after(nav);
+  const idx = chapters.indexOf(sec), nextSec = chapters[idx + 1];
+  let cur = 0, groups = [], animate = false;
+  const title = (g) => { const h3 = g.els.map((e) => e.querySelector && e.querySelector("h3")).find(Boolean); const t = h3 ? h3.textContent.replace(/^Step \d+\.\s*/, "") : (sec.id === "ch1" ? "Type on it" : "Try it"); return t.length > 30 ? t.slice(0, 28) + "…" : t; };
+  const empty = (e) => !e.childElementCount && !e.textContent.trim();
+  function layout() {
+    groups = [];
+    [...mount.children].forEach((k) => {
+      const last = groups[groups.length - 1];
+      const hasH3 = !!(k.querySelector && k.querySelector("h3"));
+      const joinPrev = last && (empty(k) || (k.classList.contains("panel") && !hasH3) || (!k.classList.contains("panel") && !last.panel));
+      if (joinPrev) last.els.push(k);
+      else groups.push({ panel: k.classList.contains("panel"), els: [k] });
+    });
+    if (cur >= groups.length) cur = Math.max(0, groups.length - 1);
+    render();
+  }
+  function render() {
+    const multi = groups.length > 1;
+    groups.forEach((g, i) => g.els.forEach((e) => {
+      e.classList.toggle("stephide", multi && i !== cur);
+      e.classList.remove("stepin");
+      if (animate && i === cur) { void e.offsetWidth; e.classList.add("stepin"); }
+    }));
+    animate = false;
+    bar.style.display = nav.style.display = multi ? "" : "none";
+    if (!multi) return;
+    bar.innerHTML = "";
+    groups.forEach((g, i) => {
+      const b = document.createElement("button");
+      b.className = "step" + (i === cur ? " on" : i < cur ? " done" : "");
+      b.innerHTML = `<span class="sn">${i < cur ? "✓" : i + 1}</span><span class="st">${title(g)}</span>`;
+      b.addEventListener("click", () => go(i));
+      bar.appendChild(b);
+    });
+    nav.innerHTML = "";
+    const back = document.createElement("button"); back.textContent = "← Back"; back.disabled = cur === 0; back.addEventListener("click", () => go(cur - 1));
+    const mid = document.createElement("span"); mid.className = "stepof"; mid.textContent = `Step ${cur + 1} of ${groups.length}`;
+    const next = document.createElement("button"); next.className = "primary";
+    if (cur < groups.length - 1) { next.textContent = `Next: ${title(groups[cur + 1])} →`; next.addEventListener("click", () => go(cur + 1)); }
+    else if (nextSec) { next.textContent = `Next chapter: ${nextSec.dataset.title} →`; next.addEventListener("click", () => { location.hash = nextSec.id; }); }
+    else { next.textContent = "Back to contents"; next.addEventListener("click", () => { location.hash = ""; }); }
+    nav.append(back, mid, next);
+  }
+  function go(i) { animate = true; cur = Math.max(0, Math.min(groups.length - 1, i)); render(); bar.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  new MutationObserver(layout).observe(mount, { childList: true });
+  layout();
+}
+chapters.forEach((sec) => {
+  if (sec.id in LESSONS) {
+    sec.dataset.mode = "journey";
+    const journey = document.createElement("div"); journey.className = "journey";
+    const tabs = document.createElement("div"); tabs.className = "modetabs";
+    tabs.innerHTML = `<button class="on" data-m="journey">Guided journey</button><button data-m="play">Playground</button>`;
+    const ref = sec.querySelector(".idea, .stepbar, .mount");
+    sec.insertBefore(tabs, ref);
+    sec.insertBefore(journey, ref);
+    tabs.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      tabs.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      sec.dataset.mode = b.dataset.m;
+      if (b.dataset.m === "play" && !sec.dataset.played) { sec.dataset.played = "1"; mounts[sec.id](sec.querySelector(".mount")); }
+    });
+  }
+  setupSteps(sec);
+});
+
+route();
+
+// Sidebar: collapsible on wide screens, a slide-in drawer on narrow ones.
+{
+  const body = document.body, side = document.getElementById("side");
+  const setCollapsed = (c) => { body.classList.toggle("side-collapsed", c); localStorage.setItem("side-collapsed", c ? "1" : "0");
+    document.getElementById("collapse").innerHTML = c ? "&#10095;" : "&#10094;"; document.getElementById("collapse").title = c ? "Expand the sidebar" : "Collapse the sidebar"; };
+  setCollapsed(localStorage.getItem("side-collapsed") === "1");
+  document.getElementById("collapse").addEventListener("click", () => setCollapsed(!body.classList.contains("side-collapsed")));
+  const drawer = (o) => body.classList.toggle("drawer-open", o);
+  document.getElementById("menubtn").addEventListener("click", () => drawer(true));
+  document.getElementById("scrim").addEventListener("click", () => drawer(false));
+  side.addEventListener("click", (e) => { if (e.target.closest("a")) drawer(false); });
+}
