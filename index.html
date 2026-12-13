@@ -1,5 +1,106 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=site/">
-<title>Recovering rotor wirings</title>
-<a href="site/">Open the site</a>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovering Enigma rotor wirings</title>
+<link rel="stylesheet" href="site/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<button class="menubtn" id="menubtn" aria-label="Open contents">&#9776;</button>
+<aside class="side" id="side">
+  <div class="side-top">
+    <a class="side-title" href="#"><span class="side-logo">E</span><span class="side-name">Recovering rotor wirings</span></a>
+    <button class="collapse" id="collapse" title="Collapse the sidebar" aria-label="Collapse the sidebar">&#10094;</button>
+  </div>
+  <nav class="side-nav" id="nav"></nav>
+  <div class="side-foot">
+    <div class="switch" role="group" aria-label="Alphabet size">
+      <button data-n="10" class="on">10 letters</button>
+      <button data-n="26">26 letters</button>
+    </div>
+    <button class="themebtn" id="theme" title="Switch theme">Auto</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main>
+  <section class="page" id="home">
+    <h1>Recovering Enigma rotor wirings</h1>
+    <p class="lede">How Enigma's rotor wirings can be recovered from traffic alone, step by step, on a machine hidden in your browser.</p>
+    <p class="note">One chapter per page. Starts with 10 letters so you can see every permutation; switch to 26 for the real Enigma I.</p>
+    <div class="cards" id="cards"></div>
+    <details class="refbox"><summary>All sources</summary><ul class="reflist" id="allrefs"></ul></details>
+    <p class="note">Assumed, as for the Polish: day keys (plugboard, ring, ground) and intercepts. Unknown: three rotors and the reflector.</p>
+  </section>
+
+  <section class="page chapter" id="ch1" data-title="The machine" data-blurb="Type on an Enigma and watch the current and the formula.">
+    <div class="ch-head"><span class="ch-num">1</span><h2>The machine</h2></div>
+    <p>Type, and watch the current. Every key gets its own permutation.</p>
+    <div class="mount" id="m1"></div>
+  </section>
+
+  <section class="page chapter" id="ch2" data-title="Doubled indicators" data-blurb="A day's traffic builds three products without a single key.">
+    <div class="ch-head"><span class="ch-num">2</span><h2>Doubled indicators</h2></div>
+    <p>Keys were typed twice. That leaks three products, without knowing any key.</p>
+    <div class="mount" id="m2"></div>
+  </section>
+
+  <section class="page chapter" id="ch3" data-title="Products to involutions" data-blurb="Pairing theorem, mirror rule, and lazy keys give A₁…A₆.">
+    <div class="ch-head"><span class="ch-num">3</span><h2>Products to involutions</h2></div>
+    <p>Pull each product apart into its two involutions.</p>
+    <div class="mount" id="m3"></div>
+  </section>
+
+  <section class="page chapter" id="ch4" data-title="Right rotor up to twist" data-blurb="Prop 3.1: peel, hunt for κ, and meet the twist.">
+    <div class="ch-head"><span class="ch-num">4</span><h2>The right rotor, up to twist</h2></div>
+    <p>One quiet day is enough to find the right rotor, up to one thing no message can reveal.</p>
+    <div class="mount" id="m4"></div>
+  </section>
+
+  <section class="page chapter" id="ch5" data-title="October" data-blurb="New rotor order: L is on the right now.">
+    <div class="ch-head"><span class="ch-num">5</span><h2>October</h2></div>
+    <p>New rotor order, same method: now L is on the right.</p>
+    <div class="mount" id="m5"></div>
+  </section>
+
+  <section class="page chapter" id="ch6" data-title="Finding the notches" data-blurb="Prop 5.7: where the κ test breaks, the middle rotor moved.">
+    <div class="ch-head"><span class="ch-num">6</span><h2>Finding the notches</h2></div>
+    <p>The &kappa; test breaks where the middle rotor turned.</p>
+    <div class="mount" id="m6"></div>
+  </section>
+
+  <section class="page chapter" id="ch7" data-title="Middle rotor" data-blurb="Prop 5.12: a turnover is the middle rotor's only appearance.">
+    <div class="ch-head"><span class="ch-num">7</span><h2>The middle rotor</h2></div>
+    <p>A turnover is the middle rotor's one appearance.</p>
+    <div class="mount" id="m7"></div>
+  </section>
+
+  <section class="page chapter" id="ch8" data-title="Fixing the twist p" data-blurb="Prop 5.15: only one twist makes two days agree.">
+    <div class="ch-head"><span class="ch-num">8</span><h2>Fixing the twist p</h2></div>
+    <p>Only one twist p makes two days agree.</p>
+    <div class="mount" id="m8"></div>
+  </section>
+
+  <section class="page chapter" id="ch9" data-title="Right twist and reflector" data-blurb="Prop 5.9: October ties L's twist to N's, and R drops out.">
+    <div class="ch-head"><span class="ch-num">9</span><h2>Right twist and reflector</h2></div>
+    <p>October fixes L's twist; the reflector is what is left.</p>
+    <div class="mount" id="m9"></div>
+  </section>
+
+  <section class="page chapter" id="ch10" data-title="The last ambiguity" data-blurb="Prop 5.2: many machines, one test message.">
+    <div class="ch-head"><span class="ch-num">10</span><h2>The last ambiguity</h2></div>
+    <p>One twist, r, is still free, and no amount of September or October traffic can fix it. Only an outside fact can.</p>
+    <div class="mount" id="m10"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Accompanies <em>Determining Rotor Wirings</em> (Aaditya Shah and Jonah Weinbaum, 2026). The attack on doubled
+    indicators is Rejewski's; the wiring-recovery steps follow the report's reconstruction, with Prop 5.15 following
+    Vázquez and Jiménez-Seral (2018).</p>
+</footer>
+<script type="module" src="site/main.js"></script>
+</body>
+</html>

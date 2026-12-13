@@ -12,7 +12,7 @@ steps follow the report's reconstruction.
 | Folder | What it holds |
 |---|---|
 | `engine/` | Standalone JavaScript module, no dependencies: permutations, the Enigma model for any alphabet size, and (to come) each recovery step. The site imports it, and simulations elsewhere can reuse it. |
-| `site/` | The interactive chapters. Plain HTML/CSS/JS, no build step. |
+| `index.html`, `site/` | The interactive chapters: `index.html` at the root, code and styles in `site/`. Plain HTML/CSS/JS, no build step. |
 | `tests/` | `node --test` checks, including agreement with the Python engine of `enigma-rotor-recovery`. |
 | `tools/` | `make_fixture.py` regenerates the Python reference fixture; `find_days.js` picks and checks the hidden machines in `site/data/machines.js`. |
 
@@ -38,11 +38,11 @@ ground settings. Letters are 0-based in code (`A = 0`); the Python engine is 1-b
 
 ```
 npm test
-npx serve .        # or any static server, then open /site/
+npx serve .        # or any static server, then open the root
 ```
 
 ES modules do not load from `file://`, so open the site through a local server.
 
 ## Publishing
 
-GitHub Pages from the repository root (branch `main`, folder `/`); the root `index.html` redirects to `site/`.
+GitHub Pages from the repository root (branch `main`, folder `/`); the site is served at the bare URL.
