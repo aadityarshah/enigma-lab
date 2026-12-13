@@ -43,7 +43,7 @@ export async function drive(ch, { fresh = true, dump = null } = {}) {
       else if (/values of r/.test(gate)) { const s = q("input[type=range]"); for (const v of [1, 4, 7]) { s.value = v; s.dispatchEvent(new Event("input")); await w(250); } }
       else if (/Check every/.test(gate)) { await click("Check every", 2500); }
       else if (/test message/.test(gate)) { await click("Type it", 4500); }
-      else if (/alignment/.test(gate)) {
+      else if (/alignment|intercept, then a key|Fix all the rings/.test(gate)) {
         const { hiddenDay } = await import("/site/lib/machines.js");
         const { keys } = hiddenDay(); const chips = qa(".ind"), letters = qa(".letters button");
         for (let j = 0; j < keys.length && cont().disabled; j++) { const k = keys[j]; if (k[0] === k[1] && k[1] === k[2]) { chips[j].click(); await w(80); letters[k[0]].click(); await w(150); } }

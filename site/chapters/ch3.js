@@ -222,7 +222,7 @@ export function mountCh3(root) {
     const letterBtns = Array.from({ length: n }, (_, x) => h("button", { text: ALPHABET[x].repeat(3), onclick: () => guess(x) }, letters));
     const r2 = h("div", { class: "row", style: "margin-top:0.5rem" }, p1);
     const hintBtn = h("button", { text: "Show which guesses are possible", onclick: () => { hinting = !hinting; hintBtn.textContent = hinting ? "Hide possible guesses" : "Show which guesses are possible"; markLetters(); } }, r2);
-    h("button", { text: "Start over", onclick: build }, r2);
+    h("button", { text: "Start over", onclick: () => { build(); signal("ch3:restart"); } }, r2);
     let hinting = false;
     const msg = h("div", { class: "ui", style: "min-height:2.6rem;margin-top:0.5rem" }, p1);
     const log = h("div", { class: "log" }, p1);
@@ -291,9 +291,10 @@ export function mountCh3(root) {
       const all = [0, 1, 2].flatMap((i) => [A[i], mul(Ys[i], A[i])]);
       const order = [0, 2, 4, 1, 3, 5];                  // all = [A1, A4, A2, A5, A3, A6]
       const right = order.every((k, j) => equal(all[k], As[j]));
+      signal("ch3:decoded", { right });
       h("p", { class: "ui", html: right
         ? `<span class="ok">These are the six letter involutions A${sub(1)}&hellip;A${sub(6)} of the hidden machine.</span> Chapter 4 starts from them.`
-        : `<span class="bad">These do not match the hidden machine:</span> some guess was wrong but happened to be consistent. Start over and try other intercepts.` }, p2);
+        : `<span class="bad">Not the right machine:</span> one of your guesses was wrong, even though nothing contradicted it. Press Start over.` }, p2);
     }
 
     drawTab();

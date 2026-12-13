@@ -2,6 +2,9 @@
 // (embedGroups) and unlock on signals the widgets send when the learner does the thing.
 import { lesson } from "../lib/lesson.js";
 import { embedGroups } from "./registry.js";
+import { resetEmbeds } from "../lib/embed.js";
+import { hiddenDay } from "../lib/machines.js";
+import { ALPHABET } from "../../engine/index.js";
 
 const sub = (i) => `<sub>${i}</sub>`;
 const E = (id, ...idx) => (stage) => embedGroups(stage, id, idx);       // build: show these panels
@@ -13,8 +16,9 @@ const recap = (items, next, build) => ({ kicker: "Recap", title: "What you now k
 // gate on a signal: pass(detail, state) -> true when the goal is met; text(state) -> progress string
 const gate = (name, pass, text, init = () => ({})) => (stage, api, id, idx) => {};
 
+let current = null;   // the journey on screen
 function run(root, id, cards, nextHash) {
-  const L = lesson(root, { id, cards, onFinish: () => { location.hash = nextHash || ""; } });
+  const L = current = lesson(root, { id, cards, onFinish: () => { location.hash = nextHash || ""; } });
   document.addEventListener("sizechange", () => L.rerender());
 }
 // A card that embeds panels and unlocks when `test` returns true for a signal.
@@ -22,6 +26,7 @@ function doCard(meta, id, idx, sig, test, label) {
   return { ...meta, gate: label, build: (stage, api) => {
     if (meta.hide) stage.classList.add("hide-" + meta.hide);
     embedGroups(stage, id, idx);
+    if (meta.restart) api.on(meta.restart + ":restart", () => { resetEmbeds(); current.rerender(); });
     const st = { n: 0, seen: new Set() };
     api.on(sig, (d) => { st.n++; const r = test(d, st); if (r === true) api.complete(); else if (typeof r === "string") api.progress(r); });
   } };
@@ -92,10 +97,28 @@ export const JOURNEYS = {
         yes("Like rungs of a ladder (the mirror rule)", "A₁ carries each cycle onto its twin, so it is a set of rungs."),
         no("Within a single cycle", "Then the cycles would not need to pair."),
       ] }, reveal: R("ch3", 1) },
-    doCard({ kicker: "Try it", title: "A lazy key fixes one alignment",
-      say: `Some operators typed AAA, BBB, … Pick an intercept, then a letter, and see what it pins down.` }, "ch3", [2], "ch3:locked", () => true, "Fix one alignment with a guess"),
-    doCard({ kicker: "Try it", title: "Fix every alignment",
-      say: `Keep guessing until no choices are left.` }, "ch3", [2], "ch3:solved", () => true, "Fix all alignments"),
+    doCard({ kicker: "Try it", title: "Guess a lazy key", restart: "ch3",
+      say: `Each pair of boxes is one intercept: the enciphered key, then its repeat. Some operators were lazy and typed the same letter three times, like <code>GGG</code>.<br><br>If an intercept came from <code>XXX</code>, then A<sub>1</sub>(X), A<sub>2</sub>(X), A<sub>3</sub>(X) are its first three letters, and that pins down how one pair of cycles lines up.<br><br><b>Click an intercept, then a key.</b> Impossible keys are refused with the reason; use <i>Show which guesses are possible</i> if you are stuck.` },
+      "ch3", [2], "ch3:locked", () => true, "Click an intercept, then a key such as GGG"),
+    { kicker: "Try it", title: "Fix every pair of cycles", gate: "Fix all the rings, then read the keys",
+      say: `Keep guessing until every ring is fixed. Then every intercept is decoded into its real key.<br><br>If your guesses were right, the lazy keys appear as <b style="color:var(--good)">green</b> triples (GGG, EEE, …). A wrong guess can look fine for a while: then press <i>Start over</i>.`,
+      build: (stage, api) => {
+        embedGroups(stage, "ch3", [2]);
+        api.on("ch3:restart", () => { resetEmbeds(); current.rerender(); });   // the chapter rebuilt itself: embed the fresh copy
+        // Everything may already have been solved on the previous card.
+        if (stage.querySelector(".keys-out") && stage.querySelector(".fade-in .ok")) api.complete();
+        let wrong = 0;
+        const { keys, inds } = hiddenDay();
+        api.on("ch3:decoded", (d) => {
+          if (d.right) { api.complete(); return; }
+          wrong++;
+          const j = keys.findIndex((k) => k[0] === k[1] && k[1] === k[2]);
+          const word = inds[j].map((v) => ALPHABET[v]);
+          const x = ALPHABET[keys[j][0]];
+          api.progress(wrong < 2 ? "Not the right machine. Press Start over and try other guesses."
+            : `Hint: intercept ${word.slice(0, 3).join("")} ${word.slice(3).join("")} came from key ${x}${x}${x}.`);
+        });
+      } },
     recap([`A product of two pairings has cycles in equal-length pairs.`, `Each pair of cycles is a ladder: its rungs are the involution.`, `Lazy keys fix how the rings line up, which recovers A₁…A₆.`], "Next: use the six involutions to find a rotor."),
   ], "ch4"),
 
