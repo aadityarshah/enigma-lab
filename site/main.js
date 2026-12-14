@@ -35,7 +35,7 @@ const ENVS = [
   { n: "I", name: "Understand", pages: ["story", "perm", "ch1", "formal"],
     blurb: "The problem as a story, the permutation mathematics it needs, the machine as permutations, and the problem stated exactly." },
   { n: "II", name: "Reconstruct", pages: ["ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "ch10"],
-    blurb: "Recover the rotor wirings from doubled indicators, one proposition of the paper at a time. The middle rotor stays fixed between the two months, and the day keys are known." },
+    blurb: "Recover the rotor wirings from doubled indicators, one proposition of the paper at a time. The day keys are known, and the worked case is the middle rotor fixed between the two months." },
   { n: "III", name: "Explore", pages: ["math"], planned: true,
     blurb: "A free playground for permutations: composition, cycles, conjugation and involutions." },
   { n: "IV", name: "Challenge", pages: ["challenge"], planned: true,

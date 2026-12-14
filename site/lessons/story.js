@@ -198,11 +198,12 @@ export const formal = (root) => run(root, "formal", [
       const dl = h("dl", { class: "given" }, stage);
       [["Given", `the day keys (S, ring and ground settings) of two months, and each day's intercepted doubled indicators`],
         ["Sought", `the permutations L, M, N and R`],
-        ["Assumed", `the middle rotor is the same rotor, in the middle position, in both months. September order L, M, N, October order N, M, L`]].forEach(([a, b]) => { h("dt", { text: a }, dl); h("dd", { html: b }, dl); });
+        ["Assumed", `September order L, M, N. In October a different rotor is on the right`]].forEach(([a, b]) => { h("dt", { text: a }, dl); h("dd", { html: b }, dl); });
     },
+    eg: `The paper handles all three October cases: no rotor fixed (N, L, M), left rotor fixed (L, N, M) and middle rotor fixed (N, M, L). The next chapters work through one of them, the middle rotor fixed.`,
     choice: { q: "Which input would break the assumptions?", options: [
       no("A day with a different plugboard", "Plugboards vary by day and are given."),
-      yes("A month in which the middle rotor is a different rotor", "Then M would not be shared between the two months and the method would not apply."),
+      yes("An October with the same rotor on the right as September", "All three cases of the paper put a different rotor on the right in October."),
       no("A different ground setting", "That is a day key, and is given."),
     ] } },
   { kicker: "What “recovered” means", title: "Up to a twist, then pinned down",

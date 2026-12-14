@@ -3,7 +3,8 @@
 The interactive part: how Enigma rotor wirings are recovered from traffic. (More of the investigation will join it here.)
 
 An interactive explanation of how Enigma rotor and reflector wirings can be recovered from
-doubled message indicators, for the case where the middle rotor stays fixed between two months.
+doubled message indicators. The paper treats every case of rotor order between two months. The
+reconstruction chapters work through one of them, the middle rotor kept in the middle position.
 
 It accompanies the paper *Determining Rotor Wirings* (Aaditya Shah and Jonah Weinbaum, 2026).
 Rejewski is credited for the attack on doubled indicators and the overall setup; the wiring-recovery

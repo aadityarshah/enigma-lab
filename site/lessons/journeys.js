@@ -3,6 +3,7 @@
 import { lesson } from "../lib/lesson.js";
 import { embedGroups } from "./registry.js";
 import { resetEmbeds } from "../lib/embed.js";
+import { bus } from "../lib/bus.js";
 import { hiddenDay } from "../lib/machines.js";
 import { ALPHABET } from "../../engine/index.js";
 
@@ -22,13 +23,26 @@ function run(root, id, cards, nextHash) {
   document.addEventListener("sizechange", () => L.rerender());
 }
 // A card that embeds panels and unlocks when `test` returns true for a signal.
+// The count lives with the card, not with each drawing of it: the panel keeps its own state when you leave
+// and come back, so the counter has to keep its state too.
+// Presses also finish a moment after the click (the current is animated), so the card listens for good
+// and only draws the result if its own stage is still on screen.
 function doCard(meta, id, idx, sig, test, label) {
+  const st = { n: 0, seen: new Set(), text: "", ok: false };
+  let live = null;   // { stage, api } of the drawing on screen
+  bus.addEventListener(sig, (ev) => {
+    if (st.ok || !live) return;   // counts only once the card has been shown
+    st.n++;
+    const r = test(ev.detail, st);
+    if (r === true) st.ok = true; else if (typeof r === "string") st.text = r;
+    if (live && live.stage.isConnected) { if (st.ok) live.api.complete(); else if (st.text) live.api.progress(st.text); }
+  });
   return { ...meta, gate: label, build: (stage, api) => {
     if (meta.hide) stage.classList.add("hide-" + meta.hide);
     embedGroups(stage, id, idx);
-    if (meta.restart) api.on(meta.restart + ":restart", () => { resetEmbeds(); current.rerender(); });
-    const st = { n: 0, seen: new Set() };
-    api.on(sig, (d) => { st.n++; const r = test(d, st); if (r === true) api.complete(); else if (typeof r === "string") api.progress(r); });
+    if (meta.restart) api.on(meta.restart + ":restart", () => { st.n = 0; st.seen.clear(); st.text = ""; st.ok = false; resetEmbeds(); current.rerender(); });
+    live = { stage, api };
+    if (st.ok) api.complete(); else if (st.text) api.progress(st.text);
   } };
 }
 
