@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="site/style/tokens.css">
 <link rel="stylesheet" href="site/style/widgets.css">
 <link rel="stylesheet" href="site/style/shell.css">
+<link rel="stylesheet" href="site/style/notebook.css">
 <link rel="icon" href="data:,">
 </head>
 <body>
@@ -18,7 +19,7 @@
   <div class="rail-top">
     <a class="brand" href="#" aria-label="Enigma Lab, home">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><circle cx="16" cy="16" r="8.5"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 2.5v5M16 24.5v5M2.5 16h5M24.5 16h5" stroke-width="1.2"/></svg>
-      <span class="brand-text"><b>Enigma Lab</b><small>An investigation</small></span>
+      <span class="brand-text"><b>Enigma Lab</b><small>Interactive</small></span>
     </a>
     <button class="collapse" id="collapse" title="Collapse the sidebar" aria-label="Collapse the sidebar">&#10094;</button>
   </div>
@@ -40,15 +41,17 @@
       <div>
         <p class="kicker">An interactive laboratory</p>
         <h1>Recovering Enigma rotor wirings</h1>
-        <p class="lede">How the wirings of Enigma's rotors can be recovered from traffic alone, one step at a time, on a machine hidden in your browser.</p>
-        <p class="note">Starts with a 10-letter alphabet so every permutation fits on screen; switch to 26 letters, the size of the real Enigma, from the sidebar.</p>
+        <p class="lede">How the rotor wirings of Enigma can be recovered from traffic alone, step by step, on a machine hidden in your browser.</p>
+        <p class="cta-row"><a class="cta" href="#story">Begin with the problem &rarr;</a></p>
+        <ol class="path" aria-label="The path"><li><a href="#story"><b>I</b> The problem</a></li><li><a href="#perm"><b>II</b> The mathematics</a></li><li><a href="#ch1"><b>III</b> The machine, formalised</a></li><li><a href="#ch2"><b>IV</b> The solution</a></li></ol>
+        <p class="note">Starts with 10 letters so every permutation fits on screen. Switch to 26 in the sidebar.</p>
       </div>
       <aside class="scope panel" aria-label="Given, sought and scope">
         <h3>What is given, what is sought</h3>
         <dl>
-          <dt>Given</dt><dd>As for the Polish cryptanalysts: the day keys (plugboard, ring and ground settings) and the day's intercepts, which carry doubled indicators.</dd>
+          <dt>Given</dt><dd>The day keys and each day's doubled indicators, as for the Polish cryptanalysts.</dd>
           <dt>Sought</dt><dd>The three rotor wirings and the reflector.</dd>
-          <dt>Scope</dt><dd>The middle rotor is the same rotor, in the middle position, in both months (September order L, M, N; October order N, M, L). Other cases are not handled here.</dd>
+          <dt>Scope</dt><dd>The middle rotor is the same in both months, and stays in the middle.</dd>
         </dl>
       </aside>
     </div>
@@ -58,68 +61,86 @@
     </div>
   </section>
 
+  <section class="page chapter" id="story" data-title="The problem" data-blurb="A stream of letters, a hidden machine, and a mistake that leaks.">
+    <header class="ch-head"><p class="kicker">Act I &middot; The problem</p><h2>The problem</h2></header>
+    <p class="lede">A story in six short cards: what you hold, what you want, and the mistake that gives it away.</p>
+    <div class="mount" id="m-story"></div>
+  </section>
+
+  <section class="page chapter" id="perm" data-title="The mathematics" data-blurb="Permutations, composition, cycles, involutions, conjugation and the pairing fact.">
+    <header class="ch-head"><p class="kicker">Act II &middot; The mathematics</p><h2>The mathematics</h2></header>
+    <p class="lede">Everything the solution uses, built up one idea at a time.</p>
+    <div class="mount" id="m-perm"></div>
+  </section>
+
   <section class="page chapter" id="ch1" data-title="The machine" data-blurb="Type on an Enigma and watch the current and the formula.">
-    <header class="ch-head"><p class="kicker">The machine &middot; Chapter 1</p><h2>The machine</h2></header>
+    <header class="ch-head"><p class="kicker">Act III &middot; The machine</p><h2>The machine</h2></header>
     <p class="lede">Type, and watch the current. Every key gets its own permutation.</p>
     <div class="mount" id="m1"></div>
   </section>
 
+  <section class="page chapter" id="formal" data-title="The problem, exactly" data-blurb="A key press as a permutation; given, sought and assumed.">
+    <header class="ch-head"><p class="kicker">Act III &middot; Formalising</p><h2>The problem, exactly</h2></header>
+    <p class="lede">Now the machine is a product of permutations, and the question can be stated without the story.</p>
+    <div class="mount" id="m-formal"></div>
+  </section>
+
   <section class="page chapter" id="ch2" data-title="Doubled indicators" data-blurb="A day's traffic builds three products without a single key.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 2</p><h2>Doubled indicators</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Doubled indicators</h2></header>
     <p class="lede">Keys were typed twice. That leaks three products, without knowing any key.</p>
     <div class="mount" id="m2"></div>
   </section>
 
   <section class="page chapter" id="ch3" data-title="Products to involutions" data-blurb="Pairing theorem, mirror rule, and lazy keys give A₁…A₆.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 3</p><h2>Products to involutions</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Products to involutions</h2></header>
     <p class="lede">Pull each product apart into its two involutions.</p>
     <div class="mount" id="m3"></div>
   </section>
 
   <section class="page chapter" id="ch4" data-title="Right rotor up to twist" data-blurb="Prop 3.1: peel, hunt for κ, and meet the twist.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 4</p><h2>The right rotor, up to twist</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The right rotor, up to twist</h2></header>
     <p class="lede">One quiet day is enough to find the right rotor, up to one thing no message can reveal.</p>
     <div class="mount" id="m4"></div>
   </section>
 
   <section class="page chapter" id="ch5" data-title="October" data-blurb="New rotor order: L is on the right now.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 5</p><h2>October</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>October</h2></header>
     <p class="lede">New rotor order, same method: now L is on the right.</p>
     <div class="mount" id="m5"></div>
   </section>
 
   <section class="page chapter" id="ch6" data-title="Finding the notches" data-blurb="Prop 5.7: where the κ test breaks, the middle rotor moved.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 6</p><h2>Finding the notches</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Finding the notches</h2></header>
     <p class="lede">The &kappa; test breaks where the middle rotor turned.</p>
     <div class="mount" id="m6"></div>
   </section>
 
   <section class="page chapter" id="ch7" data-title="Middle rotor" data-blurb="Prop 5.12: a turnover is the middle rotor's only appearance.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 7</p><h2>The middle rotor</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The middle rotor</h2></header>
     <p class="lede">A turnover is the middle rotor's one appearance.</p>
     <div class="mount" id="m7"></div>
   </section>
 
   <section class="page chapter" id="ch8" data-title="Fixing the twist p" data-blurb="Prop 5.15: only one twist makes two days agree.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 8</p><h2>Fixing the twist p</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Fixing the twist p</h2></header>
     <p class="lede">Only one twist p makes two days agree.</p>
     <div class="mount" id="m8"></div>
   </section>
 
   <section class="page chapter" id="ch9" data-title="Right twist and reflector" data-blurb="Prop 5.9: October ties L's twist to N's, and R drops out.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 9</p><h2>Right twist and reflector</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Right twist and reflector</h2></header>
     <p class="lede">October fixes L's twist; the reflector is what is left.</p>
     <div class="mount" id="m9"></div>
   </section>
 
   <section class="page chapter" id="ch10" data-title="The last ambiguity" data-blurb="Prop 5.2: many machines, one test message.">
-    <header class="ch-head"><p class="kicker">Reconstruct &middot; Chapter 10</p><h2>The last ambiguity</h2></header>
+    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The last ambiguity</h2></header>
     <p class="lede">One twist, r, is still free, and no amount of September or October traffic can fix it. Only an outside fact can.</p>
     <div class="mount" id="m10"></div>
   </section>
 
   <section class="page stub" id="math" data-title="Permutation lab" data-blurb="Planned: a free-standing workspace for permutations.">
-    <p class="kicker">Mathematics</p>
+    <p class="kicker">Explore</p>
     <h2>Permutation lab</h2>
     <span class="status">Planned</span>
     <p class="lede">A free workspace for the algebra the reconstruction rests on, independent of Enigma.</p>

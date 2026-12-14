@@ -17,8 +17,8 @@ export function mountLesson2(root) {
     onFinish: () => { location.hash = "ch3"; },
     cards: [
       {
-        kicker: "The mistake", title: "A key typed twice",
-        say: `Every message began with a 3-letter key, typed <b>twice</b>, so a garbled letter could be caught. The key was enciphered; an eavesdropper sees six letters.`,
+        kicker: "The mistake", title: "A key typed twice", eg: "Key ABC is sent as ABCABC. Letters 1 and 4 both come from A.",
+        say: `Every message began with a 3-letter key, typed <b>twice</b> to catch garbling. You see six enciphered letters.`,
         choice: { q: "What does the repetition give the eavesdropper?", options: [
           { t: "Nothing. Both copies are scrambled, so they look random.", ok: false, why: "They are scrambled, but by two related settings of the machine, not independent ones." },
           { t: "Letters 1 and 4 come from the same plain letter.", ok: true, why: "That is a relation between cipher letters, whatever the key is. The next cards turn it into a rule." },

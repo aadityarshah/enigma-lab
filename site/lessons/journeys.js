@@ -35,7 +35,7 @@ function doCard(meta, id, idx, sig, test, label) {
 export const JOURNEYS = {
   // ---------------------------------------------------------------------------------------- 1
   ch1: (root) => run(root, "ch1", [
-    { kicker: "Predict", title: "Press the same key twice",
+    { kicker: "Predict", title: "Press the same key twice", eg: `Press A twice. The right rotor turns in between, so the current takes a new path.`,
       say: `An Enigma lights a lamp for each key you press. The current runs through the plugboard, three rotors and a reflector.`,
       choice: { q: "You press A, then A again. What lights up?", options: [
         no("The same lamp both times", "Before each press the right rotor turns, so the wiring has changed."),
@@ -68,7 +68,7 @@ export const JOURNEYS = {
         yes("When N's window shows its notch letter", "The pawl drops into the notch and also pushes M."),
         no("Randomly", "It is completely deterministic."),
       ] }, reveal: R("ch1", 2) },
-    doCard({ kicker: "Try it", title: "Make the middle rotor turn",
+    doCard({ kicker: "Try it", title: "Make the middle rotor turn", eg: `On the real rotor I the notch letter is Q. With Q in N's window, the next press also turns M.`,
       say: `Put N just before its notch, then press twice: the first press brings N onto its notch, the second turns M.` }, "ch1", [2], "ch1:turnover", () => true, "Make M turn"),
     doCard({ kicker: "Quirk", title: "The double step",
       say: `When M itself sits on its notch, the next press turns M <em>again</em>, and L with it.` }, "ch1", [2], "ch1:turnover", (d) => d.stepping.length === 3, "Set up a double step, then press twice"),
@@ -80,28 +80,28 @@ export const JOURNEYS = {
         yes("G − r: the window letter minus the ring setting", "Hover the formula to see each part light up in the machine."),
       ] } },
     recap([`Each key press first turns the rotors, then sends the current through S, N, M, L, R and back.`, `Window = ground setting G; ring r; the wiring feels x = G − r.`, `N turns every press; a notch lets the next rotor turn, and M can double-step.`], "Next: how a doubled key leaks."),
-  ], "ch2"),
+  ], "formal"),
 
   // ---------------------------------------------------------------------------------------- 3
   ch3: (root) => run(root, "ch3", [
-    { kicker: "Predict", title: "Cycles in a product of two pairings",
+    { kicker: "Predict", title: "Cycles in a product of two pairings", eg: `If A<sub>4</sub>A<sub>1</sub> = (A B C)(D E F)(G H)(I J), the two 3-cycles are twins, and so are the two 2-cycles.`,
       say: `A${sub(4)}A${sub(1)} is a product of two involutions with no fixed points.`,
       choice: { q: "What do you expect of its cycles?", options: [
         no("All the same length", "Not in general."),
         yes("They come in pairs of equal length", "That is the pairing theorem. Trace the necklace to see why."),
         no("One long cycle", "It breaks into several."),
       ] }, reveal: R("ch3", 0) },
-    { kicker: "Predict", title: "From pairs of cycles back to A₁",
+    { kicker: "Predict", title: "From pairs of cycles back to A₁", eg: `Pair (A B C) with (D E F). A<sub>1</sub> swaps each letter of one with a letter of the other, running the opposite way.`,
       say: `Two equal cycles, one running each way. A${sub(1)} swaps letters between them.`,
       choice: { q: "How does A₁ connect a pair of cycles?", options: [
         yes("Like rungs of a ladder (the mirror rule)", "A₁ carries each cycle onto its twin, so it is a set of rungs."),
         no("Within a single cycle", "Then the cycles would not need to pair."),
       ] }, reveal: R("ch3", 1) },
     doCard({ kicker: "Try it", title: "Guess a lazy key", restart: "ch3",
-      say: `Each pair of boxes is one intercept: the enciphered key, then its repeat. Some operators were lazy and typed the same letter three times, like <code>GGG</code>.<br><br>If an intercept came from <code>XXX</code>, then A<sub>1</sub>(X), A<sub>2</sub>(X), A<sub>3</sub>(X) are its first three letters, and that pins down how one pair of cycles lines up.<br><br><b>Click an intercept, then a key.</b> Impossible keys are refused with the reason; use <i>Show which guesses are possible</i> if you are stuck.` },
+      say: `Some operators typed one letter three times, like <code>GGG</code>. If an intercept came from <code>XXX</code>, its first three letters are A<sub>1</sub>(X), A<sub>2</sub>(X), A<sub>3</sub>(X). That pins down one pair of cycles.<br><br><b>Click an intercept, then a key.</b>` },
       "ch3", [2], "ch3:locked", () => true, "Click an intercept, then a key such as GGG"),
     { kicker: "Try it", title: "Fix every pair of cycles", gate: "Fix all the rings, then read the keys",
-      say: `Keep guessing until every ring is fixed. Then every intercept is decoded into its real key.<br><br>If your guesses were right, the lazy keys appear as <b style="color:var(--good)">green</b> triples (GGG, EEE, …). A wrong guess can look fine for a while: then press <i>Start over</i>.`,
+      say: `Keep going until every ring is fixed. Right guesses show the lazy keys as <b style="color:var(--good)">green</b> triples. If it looks wrong, press <i>Start over</i>.`,
       build: (stage, api) => {
         embedGroups(stage, "ch3", [2]);
         api.on("ch3:restart", () => { resetEmbeds(); current.rerender(); });   // the chapter rebuilt itself: embed the fresh copy
@@ -133,7 +133,7 @@ export const JOURNEYS = {
       ] }, reveal: R("ch4", 0) },
     doCard({ kicker: "Try it", title: "Peel off what we know",
       say: `Strip the plugboard and the known shifts from each A${sub("i")}.` }, "ch4", [1], "ch4:peel", (d) => d.k === 2, "Peel S, then the shifts"),
-    { kicker: "Predict", title: "Same shape, renamed letters",
+    { kicker: "Predict", title: "Same shape, renamed letters", eg: `If X<sub>2</sub>X<sub>1</sub> = (A B C) and X<sub>3</sub>X<sub>2</sub> = (D E F), then &kappa; sends A to D, B to E, C to F.`,
       say: `Neighbouring products X${sub(2)}X${sub(1)} and X${sub(3)}X${sub(2)} differ by &kappa;.`,
       choice: { q: "What stays the same under conjugation by κ?", options: [
         yes("The cycle shape", "Conjugating only renames letters."),
@@ -145,7 +145,7 @@ export const JOURNEYS = {
       say: `Keep only renamings that are a single cycle, as N<sup>&minus;1</sup>PN must be.` }, "ch4", [3], "hunt:found", () => true, "Keep only single cycles"),
     doCard({ kicker: "Check", title: "Rename by κ",
       say: `Rename X${sub(2)}X${sub(1)} by &kappa; and compare.` }, "ch4", [3], "ch4:renamed", () => true, "Press Rename by κ"),
-    doCard({ kicker: "From κ to N", title: "Turn the twist",
+    doCard({ kicker: "From κ to N", title: "Turn the twist", eg: `N, PN and P<sup>2</sup>N all give the same &kappa;. So &kappa; fixes N only up to a rotation.`,
       say: `&kappa; says how N’s cycle sits on P’s, but not at which rotation. Turn the outer ring.` }, "ch4", [4], "dial:peek", () => true, "Turn the dial, then peek at the real twist"),
     recap([`Only N moves between keys, so neighbouring products differ by κ = N⁻¹PN.`, `Hunt κ among renamings; the single-cycle check leaves one.`, `κ gives N up to a twist r that no message reveals.`], "Next: October gives the left rotor."),
   ], "ch5"),
@@ -173,7 +173,7 @@ export const JOURNEYS = {
         no("The plugboard changed", "The plugboard is fixed for the day."),
         no("Nothing: just noise", "The test is exact: no noise."),
       ] }, reveal: R("ch6", 0) },
-    doCard({ kicker: "Try it", title: "Run the test on a day",
+    doCard({ kicker: "Try it", title: "Run the test on a day", eg: `Window starts at A. Pattern &check; &check; &cross; &check; &check;: M turned at press 4, when N's window showed D. So N's notch is D.`,
       say: `Pick a day (A, B or C) and run the κ test. The first ✗ marks the turnover.` }, "ch6", [0], "ch6:ran", (d) => d.turned === true, "Run the κ test on a day with a turnover"),
     doCard({ kicker: "Try it", title: "A double step",
       say: `Day D has a double step: two ✗ in a row.` }, "ch6", [0], "ch6:ran", (d) => d.double === true, "Run the test on Day D"),
@@ -202,7 +202,7 @@ export const JOURNEYS = {
         yes("A turnover: M moves exactly one place", "Just like N between keys, so we get M's own κ."),
         no("Any key press", "M does not move on quiet presses."),
       ] }, reveal: R("ch7", 0) },
-    { kicker: "Read", title: "Before and after a turnover",
+    { kicker: "Read", title: "Before and after a turnover", eg: `Presses 3 and 4 straddle the turnover. They differ by one extra step of M: that is what &chi; measures.`,
       say: `Peel S, the shifts and N₀ from the keys around the turnover.`, build: E("ch7", 1),
       choice: { q: "What is χ?", options: [
         yes("M*⁻¹PM*: the middle rotor's version of κ", "M* = MP^r is M seen through N's twist."),
@@ -222,7 +222,7 @@ export const JOURNEYS = {
         no("The plugboard", "S was peeled first."),
         no("Nothing", "The reflector remains."),
       ] }, reveal: R("ch8", 0) },
-    doCard({ kicker: "Try it", title: "Find the twist p",
+    doCard({ kicker: "Try it", title: "Find the twist p", eg: `Wrong p: the two days give different circles. Right p: the same circle, all green.`,
       say: `The reflector is the same every day. Slide p until two days agree.` }, "ch8", [1], "ch8:found", () => true, "Find the p where both circles go green"),
     recap([`Peeling N, M, L and S leaves the reflector, up to L's twist.`, `Only one p makes two days agree: that fixes M up to r.`], "Next: October fixes L's twist."),
   ], "ch9"),
@@ -236,7 +236,7 @@ export const JOURNEYS = {
         no("None", "Both are still unknown."),
         no("One", "Both r and t are free so far."),
       ] }, reveal: R("ch9", 0) },
-    doCard({ kicker: "Try it", title: "Pick r, find t",
+    doCard({ kicker: "Try it", title: "Pick r, find t", eg: `r = 0 gives some t<sub>0</sub>; r = 1 gives t<sub>0</sub> + 1; r = 2 gives t<sub>0</sub> + 2.`,
       say: `For each r, only one t makes two October days agree. Try three values of r.` }, "ch9", [1], "ch9:r", (d) => (d.count >= 3 ? true : `Try 3 values of r (${d.count} of 3)`), "Try 3 values of r (0 of 3)"),
     { kicker: "Pattern", title: "What do you notice?",
       say: `Look back at the t you got for each r.`,
@@ -259,7 +259,7 @@ export const JOURNEYS = {
       ] }, reveal: R("ch10", 0) },
     doCard({ kicker: "Check", title: "Do all machines fit?",
       say: `Test each candidate on every day we used.` }, "ch10", [0], "ch10:checked", () => true, "Check every machine against every day"),
-    doCard({ kicker: "Break the symmetry", title: "A third rotor order",
+    doCard({ kicker: "Break the symmetry", title: "A third rotor order", eg: `The months used (L, M, N) and (N, M, L). The test message uses (M, L, N), which the candidates disagree on.`,
       say: `The manual's test message uses an order the symmetry does not carry over to.` }, "ch10", [1], "ch10:matched", () => true, "Type the test message on every machine"),
     recap([`Both months fit all ${"candidates"} (one per r).`, `A message in a third order picks the true one: rotors and reflector recovered.`], "", E("ch10", 2)),
   ], ""),

@@ -8,3 +8,7 @@ export { peel, products, kappaStages, rotorFromKappa } from "./recovery/prop31.j
 export { productFromTraffic, pairCycles, involutionFromAlignment, alignmentFor, factors } from "./recovery/pairing.js";
 export { ORDERS, dayMachine, dayData, kappaTest, notchesFromTest, hats, chiStages, Bstar, Bright, reflectorFrom } from "./recovery/month.js";
 export { recoverMiddleFixed, reproduces } from "./recovery/pipeline.js";
+export { Notebook, STATUSES } from "./notebook/notebook.js";
+export { CATALOGUE, ASSUMPTIONS, createNotebook, resolveTwists } from "./notebook/reconstruction.js";
+export { indicatorsOfDay } from "./notebook/reconstruction.js";
+export { realDay, indicatorsOf, permFromCycles, createRealNotebook, REAL_CATALOGUE, matchesHistorical } from "./notebook/realdata.js";

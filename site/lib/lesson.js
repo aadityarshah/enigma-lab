@@ -8,9 +8,10 @@
 import { h, clear } from "./svg.js";
 import { size } from "./machines.js";
 import { bus } from "./bus.js";
+import { revealWords } from "./anim.js";
 
 let cleanups = [];
-export function lesson(root, { id, cards, onFinish }) {
+export function lesson(root, { id, cards, onFinish, playful = false }) {
   const key = `lesson-${id}`;
   // Progress is per visit: later cards depend on what the earlier ones built, so a journey always starts at card 1.
   let i = 0;
@@ -29,7 +30,11 @@ export function lesson(root, { id, cards, onFinish }) {
     const stage = h("div", { class: "lstage" }, body);
     h("div", { class: "lkick", text: c.kicker || `Card ${i + 1} of ${cards.length}` }, left);
     if (c.title) h("h3", { class: "ltitle", text: c.title }, left);
-    if (c.say) h("p", { class: "lsay", html: c.say }, left);
+    const say = c.say ? h("p", { class: "lsay", html: c.say }, left) : null;
+    if (say && playful && animate) revealWords(say);
+    // On a question card the example waits until the answer is found, so it never gives the answer away.
+    const leg = c.eg ? h("div", { class: "leg", html: `<b>Example</b><span>${c.eg}</span>` }, left) : null;
+    if (leg && c.choice && !done.has(i)) leg.hidden = true;
     const fb = h("div", { class: "lfb", "aria-live": "polite" }, left);
     const hintBox = h("div", { class: "lhint" }, left);
     const bar = h("div", { class: "lbar" }, wrap);
@@ -37,7 +42,7 @@ export function lesson(root, { id, cards, onFinish }) {
     const hintBtn = c.hint ? h("button", { text: "Hint", onclick: () => { hintBox.innerHTML = c.hint; hintBtn.disabled = true; } }, bar) : null;
     const status = h("span", { class: "lstat ui" }, bar);
     const next = h("button", { class: "primary", text: i === cards.length - 1 ? "Finish" : "Continue →", disabled: true, onclick: () => {
-      if (i === cards.length - 1) { localStorage.setItem(key + "-finished", "1"); onFinish && onFinish(); return; }
+      if (i === cards.length - 1) { localStorage.setItem(key + "-finished", "1"); document.dispatchEvent(new CustomEvent("lesson:finished", { detail: { id } })); onFinish && onFinish(); return; }
       i++; save(); render(); window.scrollTo({ top: root.getBoundingClientRect().top + scrollY - 70, behavior: "smooth" });
     } }, bar);
 
@@ -60,6 +65,7 @@ export function lesson(root, { id, cards, onFinish }) {
             b.classList.add("good");
             [...opts.children].forEach((x) => { x.disabled = true; });
             fb.innerHTML = `<span class="ok">Yes.</span> ${o.why}`;
+            if (leg) leg.hidden = false;
             if (c.reveal) c.reveal(stage, api);
             complete();
           } else {
@@ -76,6 +82,6 @@ export function lesson(root, { id, cards, onFinish }) {
     else if (c.gate) { status.textContent = c.gate; status.classList.add("lock"); }
     if (done.has(i) && c.choice) fb.innerHTML = `<span class="ok">Done.</span> ${c.choice.options.find((o) => o.ok).why}`;
   }
-  render(false);
+  render(playful);
   return { rerender: () => render(false) };
 }

@@ -27,7 +27,10 @@ export async function drive(ch, { fresh = true, dump = null } = {}) {
     for (const o of qa(".lopt")) { if (o.disabled) continue; o.click(); await w(100); if (o.classList.contains("good")) break; }
     const gate = q(".lstat")?.textContent || "";
     if (cont().disabled) {
-      if (/Press 3 keys/.test(gate)) { for (let i = 0; i < 3; i++) { qa(".keys button")[i].click(); await w(3200); } }
+      if (/Follow 3 letters/.test(gate)) { for (let i = 0; i < 3; i++) { qa(".ptable button.pcell")[i].click(); await w(150); } }
+      else if (/Trace 2 letters/.test(gate)) { const cells = qa(".ptable button.pcell"); for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) { cells[i].click(); await w(100); if (!cont().disabled) break; } }
+      else if (/Try one relabelling/.test(gate)) { await click("relabel c1", 300); }
+      else if (/Press 3 keys/.test(gate)) { for (let i = 0; i < 3; i++) { qa(".keys button")[i].click(); await w(3200); } }
       else if (/window letter/.test(gate)) { qa(".rotctl .ctl button")[0].click(); await w(1800); }
       else if (/ring setting/.test(gate)) { qa(".rotctl .ctl button")[2].click(); await w(1800); }
       else if (/Make M turn/.test(gate)) { await click("Put N just", 1500); await click("Press a key", 2500); await click("Press a key", 2500); }

@@ -280,3 +280,107 @@ button { font-family: var(--sans); }
 body.rail-collapsed .rail-portfolio { display: none; }
 @media (max-width: 900px) { body.rail-collapsed .rail-portfolio { display: initial; } }
 .hero { background: radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%); }
+
+/* ---- The path through the site, and the story figures ---- */
+.cta-row { margin: var(--sp-4) 0 var(--sp-3); }
+.cta { display: inline-block; padding: 10px 22px; border-radius: var(--r); background: var(--accent); color: var(--paper); font: 600 .95rem var(--sans); text-decoration: none; }
+.cta:hover { filter: brightness(1.1); }
+.path { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 0 0 var(--sp-3); }
+.path a { font: .85rem var(--sans); color: var(--muted); text-decoration: none; } .path a:hover { color: var(--accent); }
+.path b { font: 500 .78rem var(--mono); color: var(--accent); margin-right: 5px; }
+.given { display: grid; grid-template-columns: 7rem 1fr; gap: var(--sp-2) var(--sp-3); margin: var(--sp-2) 0; }
+.given dt { font: 600 var(--fs-label) var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+.given dd { margin: 0; font-size: .95rem; line-height: 1.5; }
+.modetabs[hidden] { display: none; }
+
+/* ---- Story: words rise in one after another ---- */
+.lsay.revealing .w { display: inline-block; opacity: 0; transform: translateY(.45em); animation: wordin .45s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes wordin { to { opacity: 1; transform: none; } }
+.lsay.revealed .w { animation: none; opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .lsay .w { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* ---- Lessons: larger, calmer type, and a worked-example box ---- */
+.lsay { font-size: 1.32rem; line-height: 1.55; }
+.ltitle { font-size: 2rem; line-height: 1.2; }
+.lkick { font-size: .82rem; }
+.lq { font-size: 1.12rem; }
+.lopt { font-size: 1.02rem; padding: 12px 16px; }
+.lfb { font-size: 1.05rem; line-height: 1.5; }
+.sumlist li { font-size: 1.15rem; line-height: 1.5; margin: .5rem 0; }
+@media (min-width: 1000px) { .lbody { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+.leg { margin: var(--sp-3) 0; padding: 10px 14px; border-left: 3px solid var(--amber); background: var(--paper-2); font: 1rem/1.5 var(--sans); }
+.leg b { display: block; margin-bottom: 2px; font: 600 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
+.leg[hidden] { display: none; }
+
+/* ======================================================================================
+   Calm pass. One focused column in guided journeys, quiet chrome, fewer colours.
+   (This also fixes the squeezed stage that the wider lesson column caused at 1000-1250px.)
+   ====================================================================================== */
+.chapter[data-mode="journey"].show { display: block; max-width: 1080px; container-type: inline-size; }
+.chapter[data-mode="journey"] > aside.refs, .chapter[data-mode="journey"] > .lede { display: none; }
+.chapter[data-mode="journey"] .ch-head h2 { font-size: 1.05rem; font-weight: 500; color: var(--muted); margin: 0 0 var(--sp-1); }
+.chapter[data-mode="journey"] .modetabs { background: none; padding: 0; margin: 0 0 var(--sp-3); gap: 14px; border: 0; }
+.chapter[data-mode="journey"] .modetabs button { padding: 2px 0; font: 500 .8rem var(--sans); color: var(--muted); border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid transparent; }
+.chapter[data-mode="journey"] .modetabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
+.chapter[data-mode="journey"] .lbody { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+.chapter[data-mode="journey"] .lcol { position: static; max-width: 40rem; }
+@container (min-width: 900px) {
+  .chapter[data-mode="journey"] .lbody { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: start; gap: var(--sp-6); }
+  .chapter[data-mode="journey"] .lcol { position: sticky; top: var(--sp-5); }
+}
+.chapter[data-mode="journey"] .lbody:has(.lstage:empty) { grid-template-columns: minmax(0, 40rem); }
+.lsay { font-size: 1.25rem; line-height: 1.55; }
+.ltitle { font-size: 1.9rem; margin-bottom: var(--sp-3); }
+.lcol > * + * { margin-top: var(--sp-3); }
+
+/* Questions: neutral until answered, then a quiet tint */
+.lopt { background: transparent; border-color: var(--line); color: var(--ink); }
+.lopt:hover:not(:disabled) { border-color: var(--accent); }
+.lopt.good { border-color: var(--good); background: color-mix(in srgb, var(--good) 10%, transparent); color: var(--ink); }
+.lopt.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); color: var(--muted); }
+.lfb .ok { color: var(--good); font-weight: 600; } .lfb .bad { color: var(--bad); font-weight: 600; }
+
+/* Worked example: plain, not a coloured callout */
+.leg { background: none; border-left: 2px solid var(--faint); padding: 2px 0 2px 14px; font-size: 1.02rem; color: var(--ink); }
+.leg b { color: var(--muted); }
+
+/* Progress and primary action: one accent, used sparingly */
+.lprog .seg { height: 2px; } .lprog .seg.done { opacity: .35; }
+.lbar { background: none; border-top-color: var(--line); }
+
+/* Rail: only the current page is bright */
+.rail-nav a { color: var(--rail-muted); }
+.rail-nav a:hover { color: var(--rail-ink); }
+.rail-nav a.here { color: var(--rail-ink); }
+.rail-nav a b { color: var(--faint); font-weight: 400; }
+.env-head { opacity: .7; }
+.nbbtn { background: transparent; border-color: var(--line); color: var(--muted); }
+
+/* Home: titles first, no paragraphs under every card */
+.env > div > p, .card .blurb { display: none; }
+.card { padding: .5rem 0; } .card b { font-size: 1.1rem; }
+.hero .note { font-size: .85rem; color: var(--muted); }
+.scope dd { font-size: .95rem; }
+
+/* Playground intro: text first, the flow strip and caveats stay out of the way */
+.idea { background: none; border: 0; border-left: 2px solid var(--faint); padding: 0 0 0 14px; }
+.idea p { font-size: 1.1rem; line-height: 1.55; }
+.idea .flow { display: none; }
+.idea h4 { color: var(--muted); }
+
+/* Read more: a small button in the chapter header, references in a dialog */
+.chapter.show { display: block !important; }
+.chapter > aside.refs { display: none; }
+.chapter[data-mode="journey"].show { max-width: 1080px; }
+.ch-head { position: relative; }
+.readmore { position: absolute; right: 0; top: 0; padding: 3px 12px; font: 500 .8rem var(--sans); border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); }
+.readmore:hover { color: var(--ink); border-color: var(--accent); }
+.refs-dlg { width: min(34rem, calc(100vw - 2rem)); max-height: 80vh; padding: var(--sp-5); border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: .95rem/1.5 var(--sans); }
+.refs-dlg::backdrop { background: rgba(0,0,0,.55); }
+.refs-dlg h4 { margin: 0 0 var(--sp-3); font: 600 var(--fs-label) var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.refs-dlg .reflist li { margin: 0 0 var(--sp-3); }
+.refs-dlg a { font-weight: 500; text-decoration: none; } .refs-dlg a:hover { text-decoration: underline; }
+.refs-dlg .x { position: absolute; right: 10px; top: 6px; border: 0; background: none; font-size: 1.5rem; line-height: 1; color: var(--muted); }
+.ch-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp-3); }
+.ch-head .kicker { flex: 0 0 100%; }
+.readmore { position: static; }

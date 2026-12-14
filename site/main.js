@@ -2,9 +2,12 @@ import { size } from "./lib/machines.js";
 import { REFS, CHAPTER_REFS } from "./data/refs.js";
 import { IDEAS } from "./data/ideas.js";
 import { mountLesson2 } from "./lessons/ch2.js";
+import { mountNotebook } from "./lib/nbpanel.js";
 
 import { JOURNEYS } from "./lessons/journeys.js";
-const LESSONS = { ch2: mountLesson2, ...JOURNEYS };
+import { story, perm, formal } from "./lessons/story.js";
+const LESSONS = { ch2: mountLesson2, ...JOURNEYS, story, perm, formal };
+const JOURNEY_ONLY = new Set(["story", "perm", "formal"]);      // no playground behind these
 import { mountCh1 } from "./chapters/ch1.js";
 import { mountCh2 } from "./chapters/ch2.js";
 import { mountCh3 } from "./chapters/ch3.js";
@@ -16,6 +19,7 @@ import { mountCh9 } from "./chapters/ch9.js";
 import { mountCh10 } from "./chapters/ch10.js";
 
 const mounts = {
+  story: () => {}, perm: () => {}, formal: () => {},
   ch1: mountCh1, ch2: mountCh2, ch3: mountCh3,
   ch4: (el) => mountRotorChapter(el, { month: "sep" }),
   ch5: (el) => mountRotorChapter(el, { month: "oct" }),
@@ -28,12 +32,12 @@ const home = document.getElementById("home");
 
 // The four environments. Pages not built yet are marked planned: they open a short stub, never a fake tool.
 const ENVS = [
-  { n: "I", name: "The machine", pages: ["ch1"],
-    blurb: "Keyboard, plugboard, rotors, reflector and stepping. Press keys and watch the current, and the permutation each key press produces." },
-  { n: "II", name: "Mathematics", pages: ["math"], planned: true,
-    blurb: "Permutations, composition, cycles, conjugation and involutions as free-standing tools." },
-  { n: "III", name: "Reconstruct", pages: ["ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "ch10"],
+  { n: "I", name: "Understand", pages: ["story", "perm", "ch1", "formal"],
+    blurb: "The problem as a story, the permutation mathematics it needs, the machine as permutations, and the problem stated exactly." },
+  { n: "II", name: "Reconstruct", pages: ["ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "ch10"],
     blurb: "Recover the rotor wirings from doubled indicators, one proposition of the paper at a time. The middle rotor stays fixed between the two months, and the day keys are known." },
+  { n: "III", name: "Explore", pages: ["math"], planned: true,
+    blurb: "A free playground for permutations: composition, cycles, conjugation and involutions." },
   { n: "IV", name: "Challenge", pages: ["challenge"], planned: true,
     blurb: "An unknown machine and its intercepts. The recovery is yours." },
 ];
@@ -77,10 +81,18 @@ chapters.forEach((sec, i) => {
     const cite = r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.cite}</a>` : r.cite;
     return `<li>${r.ours ? '<span class="tag">ours</span> ' : ""}${cite}<span class="why">${why}</span></li>`;
   }).join("");
-  const aside = document.createElement("aside");
-  aside.className = "refs";
-  aside.innerHTML = `<h4>Read more</h4><ul>${items}</ul>`;
-  sec.appendChild(aside);
+  if (items) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "refs-dlg";
+    dlg.setAttribute("aria-label", "Read more");
+    dlg.innerHTML = `<form method="dialog"><button class="x" aria-label="Close">&times;</button></form><h4>Read more</h4><ul class="reflist">${items}</ul>`;
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });   // click the backdrop to close
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "readmore"; btn.textContent = "Read more";
+    btn.addEventListener("click", () => dlg.showModal());
+    sec.querySelector(".ch-head").append(btn);
+    sec.appendChild(dlg);
+  }
   // Previous / next links.
   const pager = document.createElement("div");
   pager.className = "pager";
@@ -196,6 +208,7 @@ chapters.forEach((sec) => {
     sec.dataset.mode = "journey";
     const journey = document.createElement("div"); journey.className = "journey";
     const tabs = document.createElement("div"); tabs.className = "modetabs";
+    if (JOURNEY_ONLY.has(sec.id)) tabs.hidden = true;
     tabs.innerHTML = `<button class="on" data-m="journey">Guided journey</button><button data-m="play">Playground</button>`;
     const ref = sec.querySelector(".idea, .stepbar, .mount");
     sec.insertBefore(tabs, ref);
@@ -211,6 +224,7 @@ chapters.forEach((sec) => {
 });
 
 route();
+mountNotebook();
 
 // Sidebar: collapsible on wide screens, a slide-in drawer on narrow ones.
 {

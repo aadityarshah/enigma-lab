@@ -16,7 +16,8 @@ export function h(tag, attrs = {}, parent) {
     if (k === "text") e.textContent = v;
     else if (k === "html") e.innerHTML = v;
     else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
-    else e.setAttribute(k, v);
+    else if (v === false || v == null) continue;          // a false boolean attribute is absent, not "false"
+    else e.setAttribute(k, v === true ? "" : v);
   }
   if (parent) parent.appendChild(e);
   return e;
