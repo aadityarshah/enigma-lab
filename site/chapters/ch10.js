@@ -77,7 +77,7 @@ export function mountCh10(root) {
     const p2 = h("div", { class: "panel" }, root);
     h("h3", { text: "What it took" }, p2);
     h("p", { html: `Traffic and day keys for two months with the middle rotor in place, and one example message in a third order. The steps: the indicator attack (chapters 2&ndash;3), Prop 3.1 in each month (4&ndash;5), the notches (6), the middle rotor from turnovers (7), its twist from the reflector being constant (8), L's twist and the reflector from October (9), and the test message (10).` }, p2);
-    h("p", { class: "caption", html: `The report finds the same on Enigma I: exactly 26 candidates after both months, which a third rotor order narrows to one.` }, p2);
+    h("p", { class: "caption", html: `The paper finds the same on Enigma I: exactly 26 candidates after both months, which a third rotor order narrows to one.` }, p2);
   }
   build();
   document.addEventListener("sizechange", build);

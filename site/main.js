@@ -24,16 +24,44 @@ const mounts = {
 const mounted = new Set();
 const chapters = [...document.querySelectorAll(".chapter")];
 const nav = document.getElementById("nav");
-const cards = document.getElementById("cards");
+const home = document.getElementById("home");
+
+// The four environments. Pages not built yet are marked planned: they open a short stub, never a fake tool.
+const ENVS = [
+  { n: "I", name: "The machine", pages: ["ch1"],
+    blurb: "Keyboard, plugboard, rotors, reflector and stepping. Press keys and watch the current, and the permutation each key press produces." },
+  { n: "II", name: "Mathematics", pages: ["math"], planned: true,
+    blurb: "Permutations, composition, cycles, conjugation and involutions as free-standing tools." },
+  { n: "III", name: "Reconstruct", pages: ["ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "ch10"],
+    blurb: "Recover the rotor wirings from doubled indicators, one proposition of the paper at a time. The middle rotor stays fixed between the two months, and the day keys are known." },
+  { n: "IV", name: "Challenge", pages: ["challenge"], planned: true,
+    blurb: "An unknown machine and its intercepts. The recovery is yours." },
+];
+const pageNum = (id) => { const i = chapters.findIndex((c) => c.id === id); return i < 0 ? "" : String(i + 1); };
+const planned = new Set(ENVS.filter((e) => e.planned).flatMap((e) => e.pages));
+for (const env of ENVS) {
+  const head = document.createElement("div");
+  head.className = "env-head"; head.innerHTML = `<i>${env.n}</i><span>${env.name}</span>`;
+  nav.appendChild(head);
+  const block = document.createElement("section");
+  block.className = "env";
+  block.innerHTML = `<span class="roman">${env.n}</span><div><h2>${env.name}${env.planned ? " <em>Planned</em>" : ""}</h2><p>${env.blurb}</p><div class="cards"></div></div>`;
+  document.getElementById("envs").appendChild(block);
+  for (const id of env.pages) {
+    const sec = document.getElementById(id), num = pageNum(id);
+    const a = document.createElement("a");
+    a.href = "#" + id; a.title = sec.dataset.title;
+    a.className = planned.has(id) ? "plan" : "";
+    a.innerHTML = `<b>${num || "\u00b7"}</b><span>${sec.dataset.title}</span>${planned.has(id) ? "<em>Planned</em>" : ""}`;
+    nav.appendChild(a);
+    const c = document.createElement("a");
+    c.className = "card"; c.href = "#" + id;
+    c.innerHTML = `<span class="num">${num ? num.padStart(2, "0") : "\u00b7"}</span><b>${sec.dataset.title}</b><span class="blurb">${sec.dataset.blurb}</span>`;
+    block.querySelector(".cards").appendChild(c);
+  }
+}
 
 chapters.forEach((sec, i) => {
-  const a = document.createElement("a");
-  a.href = "#" + sec.id; a.title = sec.dataset.title; a.innerHTML = `<b>${i + 1}</b><span>${sec.dataset.title}</span>`;
-  nav.appendChild(a);
-  const c = document.createElement("a");
-  c.className = "card"; c.href = "#" + sec.id;
-  c.innerHTML = `<span class="num">Chapter ${i + 1}</span><b>${sec.dataset.title}</b><span>${sec.dataset.blurb}</span>`;
-  cards.appendChild(c);
   // The idea in plain words, above the interactive.
   const ideaData = IDEAS[sec.id];
   if (ideaData) {
@@ -66,9 +94,11 @@ const all = document.getElementById("allrefs");
 all.innerHTML = Object.values(REFS).map((r) => `<li>${r.ours ? '<span class="tag">ours</span> ' : ""}${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.cite}</a>` : r.cite}<span class="why">${r.note}</span></li>`).join("");
 
 function paintProgress() {
-  cards.querySelectorAll(".card").forEach((c) => {
+  home.querySelectorAll(".card").forEach((c) => {
     const id = c.getAttribute("href").slice(1);
-    c.classList.toggle("finished", localStorage.getItem(`lesson-${id}-finished`) === "1");
+    const done = localStorage.getItem(`lesson-${id}-finished`) === "1";
+    c.classList.toggle("finished", done);
+    nav.querySelector(`a[href="#${id}"]`)?.classList.toggle("done", done);
   });
 }
 
@@ -77,7 +107,7 @@ function route() {
   const id = location.hash.slice(1) || "home";
   const page = document.getElementById(id) || document.getElementById("home");
   document.querySelectorAll(".page").forEach((p) => p.classList.toggle("show", p === page));
-  nav.querySelectorAll("a").forEach((a) => a.classList.toggle("here", a.hash === "#" + page.id));
+  nav.querySelectorAll("a").forEach((a) => { const here = a.hash === "#" + page.id; a.classList.toggle("here", here); here ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   if (page.id in LESSONS && page.querySelector(".journey") && !mounted.has(page.id)) {
     mounted.add(page.id);
     LESSONS[page.id](page.querySelector(".journey"));
@@ -86,7 +116,7 @@ function route() {
     mounts[page.id](page.querySelector(".mount"));
   }
   window.scrollTo(0, 0);
-  document.title = (page.dataset.title ? page.dataset.title + " · " : "") + "Recovering Enigma rotor wirings";
+  document.title = (page.dataset.title ? page.dataset.title + " · " : "") + "Enigma Lab";
 }
 window.addEventListener("hashchange", route);
 
@@ -185,12 +215,15 @@ route();
 // Sidebar: collapsible on wide screens, a slide-in drawer on narrow ones.
 {
   const body = document.body, side = document.getElementById("side");
-  const setCollapsed = (c) => { body.classList.toggle("side-collapsed", c); localStorage.setItem("side-collapsed", c ? "1" : "0");
+  const setCollapsed = (c) => { body.classList.toggle("rail-collapsed", c); localStorage.setItem("rail-collapsed", c ? "1" : "0");
     document.getElementById("collapse").innerHTML = c ? "&#10095;" : "&#10094;"; document.getElementById("collapse").title = c ? "Expand the sidebar" : "Collapse the sidebar"; };
-  setCollapsed(localStorage.getItem("side-collapsed") === "1");
-  document.getElementById("collapse").addEventListener("click", () => setCollapsed(!body.classList.contains("side-collapsed")));
+  setCollapsed(localStorage.getItem("rail-collapsed") === "1");
+  document.getElementById("collapse").addEventListener("click", () => setCollapsed(!body.classList.contains("rail-collapsed")));
   const drawer = (o) => body.classList.toggle("drawer-open", o);
   document.getElementById("menubtn").addEventListener("click", () => drawer(true));
   document.getElementById("scrim").addEventListener("click", () => drawer(false));
   side.addEventListener("click", (e) => { if (e.target.closest("a")) drawer(false); });
 }
+
+// Skip link: a button, because a #hash link would be taken by the router.
+document.getElementById("skip").addEventListener("click", () => document.getElementById("content").focus());

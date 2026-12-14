@@ -1,5 +1,5 @@
 {
-  "name": "recovering-rotor-wirings",
+  "name": "enigma-lab",
   "private": true,
   "type": "module",
   "description": "Interactive explanation of recovering Enigma rotor wirings from doubled indicators",

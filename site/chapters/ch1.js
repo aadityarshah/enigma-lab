@@ -38,7 +38,9 @@ export function mountCh1(root) {
 
     // Rotor windows.
     h("p", { class: "caption", style: "text-align:center;margin:0.5rem 0 0.25rem", html: `<b>Windows</b>: the letter you see on top of each rotor is the <b>ground setting</b> (Grundstellung). The operator turns it by hand to start a message.` }, root);
-    const wins = h("div", { class: "windows" }, root);
+    // The simulator itself is an instrument panel (no heading, so it stays in the first group).
+    const sim = h("div", { class: "panel sim" }, root);
+    const wins = h("div", { class: "windows" }, sim);
     ui.wins = {};
     for (const r of ["L", "M", "N"]) {
       const w = h("div", { class: "win" }, wins);
@@ -50,10 +52,10 @@ export function mountCh1(root) {
       h("div", { text: note }, w);
       ui.wins[r] = { w, face };
     }
-    ui.next = h("p", { class: "caption", style: "text-align:center;margin:0" }, root);
+    ui.next = h("p", { class: "caption dupe", style: "text-align:center;margin:0" }, sim);
 
     // Machine diagram.
-    const box = h("div", { class: "machine" }, root);
+    const box = h("div", { class: "machine" }, sim);
     svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Signal path through the Enigma" }, box);
     const defs = s("defs", {}, svg);
     const labels = { R: "R", L: "L", M: "M", N: "N", S: "S" };
@@ -96,8 +98,8 @@ export function mountCh1(root) {
     h("span", { html: '<i style="background:var(--back)"></i>back out to the lamp' }, leg);
 
     // Keyboard, lamps, tape.
-    const keys = h("div", { class: "keys" }, root);
-    const lamps = h("div", { class: "lamps" }, root);
+    const keys = h("div", { class: "keys" }, sim);
+    const lamps = h("div", { class: "lamps" }, sim);
     ui.lamps = [];
     for (const row of layoutRows(n)) {
       const kr = h("div", { class: "krow" }, keys), lr = h("div", { class: "krow" }, lamps);
@@ -147,7 +149,7 @@ export function mountCh1(root) {
     h("button", { class: "primary", text: "Press a key (A)", onclick: () => press(0) }, tb);
     h("button", { class: "b-notch", text: "Put N just before its notch", onclick: () => jump([null, null, mod(e.notches.N - 1, n)]) }, tb);
     h("button", { class: "b-double", text: "Set up a double step", onclick: () => jump([null, mod(e.notches.M - 1, n), e.notches.N]) }, tb);
-    h("p", { class: "caption dupe", html: `After "Set up a double step", press twice: first M turns because N was at its notch, then M turns again because M itself is at its notch, and L turns with it. Why does the real machine do this? The pawls and notched rings make it unavoidable, and the report's eqs. (1)&ndash;(3) are exactly these rules. The ring setting does not change which window letter triggers a turnover, because the notch is on the ring; it changes which core contact is in use when it happens.` }, tp2);
+    h("p", { class: "caption dupe", html: `After "Set up a double step", press twice: first M turns because N was at its notch, then M turns again because M itself is at its notch, and L turns with it. Why does the real machine do this? The pawls and notched rings make it unavoidable, and the paper's eqs. (1)&ndash;(3) are exactly these rules. The ring setting does not change which window letter triggers a turnover, because the notch is on the ring; it changes which core contact is in use when it happens.` }, tp2);
 
     // The formula.
     const eqp = h("div", { class: "panel" }, root);
@@ -157,7 +159,7 @@ export function mountCh1(root) {
     const det = h("details", {}, eqp);
     h("summary", { text: "Show the math" }, det);
     h("div", { class: "math", html: `
-      <p>P is the shift A&rarr;B&rarr;C&rarr;&hellip;. A rotor N turned x places acts as ${pow("P", "-x")}N${pow("P", "x")}: shift into the rotor's own frame, go through its wiring, shift back. That is eq. (4) of the report, with settings (z, y, x) for (L, M, N).</p>
+      <p>P is the shift A&rarr;B&rarr;C&rarr;&hellip;. A rotor N turned x places acts as ${pow("P", "-x")}N${pow("P", "x")}: shift into the rotor's own frame, go through its wiring, shift back. That is eq. (4) of the paper, with settings (z, y, x) for (L, M, N).</p>
       <p>Before each key, the rotors step: N always; M if N's window shows its notch, or if M's window shows its own notch (the double step); L if M's window shows its notch. This is eqs. (1)&ndash;(3).</p>
       <p>Every key's permutation is an involution with no fixed points: R is, and conjugating keeps that. So a letter never encrypts to itself.</p>` }, det);
 

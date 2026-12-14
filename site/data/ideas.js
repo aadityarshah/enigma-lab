@@ -33,12 +33,12 @@ export const IDEAS = {
   ch8: {
     idea: `Peel N, M, L off a day: the reflector is left. It is the same every day, but only if p is right.`,
     flow: ["peel N, M, L", "leftover = reflector", "same each day?", "only the right p"],
-    nuances: `<ul><li>The leftover is the reflector turned by L's twist t, not R itself. That is settled in the next chapter.</li><li>N's twist r cancels from the test, so this step does not need it.</li><li>The two days must have different left positions z; that difference is what exposes a wrong p. This is the situation of Prop 5.15 in the report, following Vázquez and Jiménez-Seral.</li></ul>`,
+    nuances: `<ul><li>The leftover is the reflector turned by L's twist t, not R itself. That is settled in the next chapter.</li><li>N's twist r cancels from the test, so this step does not need it.</li><li>The two days must have different left positions z; that difference is what exposes a wrong p. This is the situation of Prop 5.15 in the paper, following Vázquez and Jiménez-Seral.</li></ul>`,
   },
   ch9: {
     idea: `Two days with the same z must agree, which fixes t for each r. t &minus; r stays constant; one free parameter r remains.`,
     flow: ["pick r", "two days, same z", "only right t agrees", "t − r = δ"],
-    nuances: `<ul><li>This is Prop 5.9 in the case d = 0. Two days in the same month with the same z are enough.</li><li>Different r gives a different R, but every one is a legitimate machine for the traffic seen so far.</li><li>That t &minus; r is constant is stated in the report; the page shows it numerically for this machine.</li></ul>`,
+    nuances: `<ul><li>This is Prop 5.9 in the case d = 0. Two days in the same month with the same z are enough.</li><li>Different r gives a different R, but every one is a legitimate machine for the traffic seen so far.</li><li>That t &minus; r is constant is stated in the paper; the page shows it numerically for this machine.</li></ul>`,
   },
   ch10: {
     idea: `One twist r is invisible to both months: it is a symmetry of the data. A third rotor order breaks it.`,

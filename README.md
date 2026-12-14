@@ -1,11 +1,13 @@
-# Recovering rotor wirings
+# Enigma Lab
+
+The interactive part: how Enigma rotor wirings are recovered from traffic. (More of the investigation will join it here.)
 
 An interactive explanation of how Enigma rotor and reflector wirings can be recovered from
 doubled message indicators, for the case where the middle rotor stays fixed between two months.
 
-It accompanies the report *Determining Rotor Wirings* (Aaditya Shah and Jonah Weinbaum, 2026).
+It accompanies the paper *Determining Rotor Wirings* (Aaditya Shah and Jonah Weinbaum, 2026).
 Rejewski is credited for the attack on doubled indicators and the overall setup; the wiring-recovery
-steps follow the report's reconstruction.
+steps follow the paper's reconstruction.
 
 ## Layout
 
@@ -30,7 +32,7 @@ is kept under the "Playground" tab. `tools/browser_drive.js` clicks through a jo
 
 ## Conventions
 
-Same as the report: products compose right to left; `P` is the shift `i -> i+1`; rotors `L, M, N`,
+Same as the paper: products compose right to left; `P` is the shift `i -> i+1`; rotors `L, M, N`,
 reflector `R`, plugboard `S`; settings `(z, y, x)` are absolute (`ground - ring`); stepping uses
 ground settings. Letters are 0-based in code (`A = 0`); the Python engine is 1-based.
 

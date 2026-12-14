@@ -1,7 +1,7 @@
-// Sources, with what each is useful for. Entries come from the report's own bibliography and our source notes.
+// Sources, with what each is useful for. Entries come from the paper's own bibliography and our source notes.
 // "read" says whether we read it closely; anything else is cited for what its title/abstract states.
 export const REFS = {
-  report: { ours: true, cite: "A. Shah and J. Weinbaum, Determining Rotor Wirings, technical report, 2026.", url: "https://aadityarshah.github.io/enigma/determining-rotor-wirings.pdf", note: "Our report: eqs. (1)–(4), Prop 3.1, 5.2, 5.7, 5.9, 5.12, 5.15 used throughout." },
+  report: { ours: true, cite: "A. Shah and J. Weinbaum, Determining Rotor Wirings, 2026.", url: "https://aadityarshah.github.io/enigma/determining-rotor-wirings.pdf", note: "Our paper: eqs. (1)–(4), Prop 3.1, 5.2, 5.7, 5.9, 5.12, 5.15 used throughout." },
   proof: { ours: true, cite: "A. R. Shah and A. M. Agarwal, Rejewski's Theorem and the Theory of Permutations, note, 9 July 2026.", url: "https://aadityarshah.github.io/srip-2026/rejewski_theorem_proof.pdf", note: "Our note on the pairing theorem: Lemma 2 is the necklace picture in chapter 3. It composes left to right; this site composes right to left, which only reverses the cycle directions." },
   rej81: { cite: "M. Rejewski, How Polish mathematicians broke the Enigma cipher, IEEE Annals of the History of Computing 3(3):213–234, 1981.", url: "https://doi.org/10.1109/MAHC.1981.10033", note: "A participant's account of the machine, the doubled indicator and the permutation method." },
   rej11: { cite: "M. Rejewski, An application of the theory of permutations in breaking the Enigma cipher, Applicationes Mathematicae 16(4), 2011.", url: "https://doi.org/10.4064/am-16-4-543-559", note: "Rejewski's own mathematical account of the attack on the indicators." },
