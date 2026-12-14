@@ -225,7 +225,7 @@ aside.refs a { text-decoration: none; font-weight: 500; } aside.refs a:hover { t
 .stub ul { padding-left: 1.2rem; } .stub li { margin: var(--sp-1) 0; }
 
 /* ---- Narrow screens: the rail becomes a drawer opened from a top bar ---- */
-@media (max-width: 900px) {
+@media all {
   body, body.rail-collapsed { padding-left: 0; --rail-w: 268px; }
   .rail { width: 280px; transform: translateX(-100%); }
   body.drawer-open .rail { box-shadow: 0 0 40px rgba(0,0,0,.4); }
@@ -325,8 +325,8 @@ body.rail-collapsed .rail-portfolio { display: none; }
 .chapter[data-mode="journey"] .lbody { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
 .chapter[data-mode="journey"] .lcol { position: static; max-width: 40rem; }
 @container (min-width: 900px) {
-  .chapter[data-mode="journey"] .lbody { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: start; gap: var(--sp-6); }
-  .chapter[data-mode="journey"] .lcol { position: sticky; top: var(--sp-5); }
+  .chapter[data-mode="journey"] .lbody { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: center; gap: var(--sp-6); }
+  .chapter[data-mode="journey"] .lcol { position: static; }
 }
 .chapter[data-mode="journey"] .lbody:has(.lstage:empty) { grid-template-columns: minmax(0, 40rem); }
 .lsay { font-size: 1.25rem; line-height: 1.55; }
@@ -384,3 +384,24 @@ body.rail-collapsed .rail-portfolio { display: none; }
 .ch-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp-3); }
 .ch-head .kicker { flex: 0 0 100%; }
 .readmore { position: static; }
+
+/* ======================================================================================
+   Quiet shell. No permanent sidebar: a slim top bar says where you are, Contents opens the list.
+   ====================================================================================== */
+.menubtn { padding: 12px max(16px, calc((100% - 960px) / 2)); background: var(--paper); color: var(--muted); border-bottom: 1px solid var(--line); font: 500 .85rem var(--sans); }
+.menubtn:hover { color: var(--ink); }
+.menubtn #where { color: var(--ink); }
+main { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-7); }
+.rail { background: var(--rail-bg); }
+/* Home: a title, a sentence, one button */
+#home .hero { display: block; border: 0; padding: var(--sp-7) 0 var(--sp-6); background: none; max-width: 40rem; }
+#home h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; }
+#home .envs, #home .scope { display: none; }
+footer { display: none; max-width: 960px; margin: 0 auto; padding: var(--sp-5); }
+body:has(#home.show) footer { display: block; }
+
+/* The "what you have" list reads as one calm card with clear rows */
+.given { display: block; margin: 0; padding: var(--sp-2) var(--sp-5); background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; }
+.given dt { padding: var(--sp-4) 0 0; font-size: .78rem; }
+.given dd { padding: 4px 0 var(--sp-4); font-size: 1.2rem; line-height: 1.4; border-bottom: 1px solid var(--line); }
+.given dd:last-child { border-bottom: 0; }

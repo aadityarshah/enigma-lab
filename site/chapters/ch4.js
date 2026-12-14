@@ -37,7 +37,7 @@ export function mountRotorChapter(root, { month, onFound }) {
     h("p", { class: "caption", html: `The six letter involutions of the day${month === "sep" ? ", from chapter 3" : " (found as in chapters 2 and 3)"}, written as pairs.` }, p0);
     const t0 = h("div", { class: "perms" }, p0);
     As.forEach((A, i) => { h("span", { class: "lab", html: `A${sub(i + 1)}` }, t0); h("span", { text: cycleString(A) }, t0); });
-    h("p", { class: "ui", style: "margin-top:0.75rem", html: `From the spy: plugboard S = <code>${cycleString(day.S)}</code>; right rotor ring setting ${ringR}, window ${ALPHABET[gR]} (${gR}), so its position is x = ${gR} &minus; ${ringR} = <b>${x}</b> (mod ${n}). No turnover happens during the six keys.` }, p0);
+    h("p", { class: "ui", style: "margin-top:0.75rem", html: `From the spy: plugboard S = <code>${cycleString(day.S)}</code>. Right rotor ring setting ${ringR}, window ${ALPHABET[gR]} (${gR}), so its position is x = ${gR} &minus; ${ringR} = <b>${x}</b> (mod ${n}). No turnover happens during the six keys.` }, p0);
 
     // Peel.
     const p1 = h("div", { class: "panel" }, root);
@@ -119,7 +119,7 @@ export function mountRotorChapter(root, { month, onFound }) {
         rr.prepend(btn);
         clear(dialBox);
         h("p", { class: "caption dupe", html: `${W}<sup>−1</sup>P${W} = &kappa; says: ${W} carries &kappa;'s cycle (inner ring) onto P's cycle A&rarr;B&rarr;C&rarr;&hellip; (outer ring), letter by letter along the spokes. But the outer ring can sit at any of ${n} rotations. Turn it: every position gives a rotor that fits all the data equally well.` }, dialBox);
-        dial(dialBox, { kappa, rotor: W, truth: phys[W], revealText: (k) => `The hidden machine uses twist ${k}. Nothing in ${month === "sep" ? "September" : "October"}'s traffic shows this.${month === "sep" ? " Write N = P<sup>r</sup>N<sub>0</sub>, with N<sub>0</sub> the rotor at twist 0; r stays unknown until the very end." : " Write L = P<sup>t</sup>L<sub>0</sub>; t is pinned to r in chapter 9."}` });
+        dial(dialBox, { kappa, rotor: W, truth: phys[W], revealText: (k) => `The hidden machine uses twist ${k}. Nothing in ${month === "sep" ? "September" : "October"}'s traffic shows this.${month === "sep" ? " Write N = P<sup>r</sup>N<sub>0</sub>, with N<sub>0</sub> the rotor at twist 0. The twist r stays unknown until the very end." : " Write L = P<sup>t</sup>L<sub>0</sub>, where t is pinned to r in chapter 9."}` });
         if (onFound) onFound(kappa);
       },
     });

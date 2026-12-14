@@ -18,12 +18,12 @@ export function mountCh7(root) {
 
     const p0 = h("div", { class: "panel" }, root);
     h("h3", { text: "Three turnover days" }, p0);
-    h("p", { class: "caption", html: `Chapter 6 found the key on each day where the middle rotor turned; call it j${sub(2)}, and the key before it j${sub(1)}. None of these days has a double step, and none turns at key 1.` }, p0);
+    h("p", { class: "caption", html: `Chapter 6 found the key on each day where the middle rotor turned. Call it j${sub(2)}, and the key before it j${sub(1)}. None of these days has a double step, and none turns at key 1.` }, p0);
     const tb = h("div", { class: "perms" }, p0);
     rec.turn.forEach(({ d, dd, t }, k) => {
       const [z, y, x] = dd.sets[t.turnoverKey - 2];
       h("span", { class: "lab", text: `Day ${"ABC"[k]}` }, tb);
-      h("span", { html: `turnover at key ${t.turnoverKey}; at key ${t.turnoverKey - 1} the settings are (z, y, x) = (${z}, ${y}, ${x}), at key ${t.turnoverKey} they are (${z}, ${(y + 1) % n}, ${(x + 1) % n})` }, tb);
+      h("span", { html: `turnover at key ${t.turnoverKey}. At key ${t.turnoverKey - 1} the settings are (z, y, x) = (${z}, ${y}, ${x}), at key ${t.turnoverKey} they are (${z}, ${(y + 1) % n}, ${(x + 1) % n})` }, tb);
     });
 
     const p1 = h("div", { class: "panel" }, root);
@@ -32,7 +32,7 @@ export function mountCh7(root) {
     h("p", { class: "eq", html: `&Acirc;${sub("j1")} = P<sup>y−x</sup>N${sub(0)}P<sup>x</sup>SA${sub("j1")}S<sup>−1</sup>P<sup>−x</sup>N${sub(0)}<sup>−1</sup>P<sup>x−y</sup> = P<sup>−r</sup>M<sup>−1</sup> &middot; (L and R part) &middot; MP<sup>r</sup>` }, p1);
     h("p", { html: `On key j${sub(2)} the middle rotor has turned one more place, which puts one extra P next to M. Moving it outside, just as with N in chapter 4:` }, p1);
     h("p", { class: "eq", html: `&Acirc;${sub("j2")} = &chi; &Acirc;${sub("j1")} &chi;<sup>−1</sup>, &nbsp; &chi; = M*<sup>−1</sup>PM*, &nbsp; M* = MP<sup>r</sup>` }, p1);
-    h("p", { class: "caption", html: `M* is the middle rotor seen through N's unknown twist r. Every turnover day gives one such pair; Prop 5.12 combines them across days, exactly as Prop 3.1 combined neighbouring keys.` }, p1);
+    h("p", { class: "caption", html: `M* is the middle rotor seen through N's unknown twist r. Every turnover day gives one such pair. Prop 5.12 combines them across days, exactly as Prop 3.1 combined neighbouring keys.` }, p1);
     const d1 = h("details", {}, p1);
     h("summary", { text: "Show the peeled permutations" }, d1);
     const pm = h("div", { class: "perms math" }, d1);

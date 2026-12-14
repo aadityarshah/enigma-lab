@@ -8,7 +8,7 @@ export const IDEAS = {
   ch3: {
     idea: `A product of two involutions has cycles in <b>equal-length pairs</b>. Line two paired cycles up like a ladder and the rungs are the involution. Lazy keys fix the alignment.`,
     flow: ["cycles of A₄A₁", "pair up", "line up = rungs", "A₁, A₄"],
-    nuances: `<ul><li>If a cycle length occurs more than twice, we do not know which cycles pair up. This page only handles days where each length occurs exactly twice; real days can need more work.</li><li>The alignment guess is not unique until some pair is pinned down. That is why the guess panel asks for letters, checks them and refuses guesses that contradict the product.</li><li>Notation: the note this picture comes from composes left to right; this site composes right to left. The pairing statement is the same, only the arrows reverse.</li></ul>`,
+    nuances: `<ul><li>If a cycle length occurs more than twice, we do not know which cycles pair up. This page only handles days where each length occurs exactly twice. Real days can need more work.</li><li>The alignment guess is not unique until some pair is pinned down. That is why the guess panel asks for letters, checks them and refuses guesses that contradict the product.</li><li>Notation: the note this picture comes from composes left to right. This site composes right to left. The pairing statement is the same, only the arrows reverse.</li></ul>`,
   },
   ch4: {
     idea: `Between presses only N moved, by one place. After peeling S and the shifts, neighbouring keys differ by &kappa; = N<sup>&minus;1</sup>PN. Hunt for it.`,
@@ -23,22 +23,22 @@ export const IDEAS = {
   ch6: {
     idea: `&kappa; works only while M stands still. The first &#10007; is the press where M turned, and N's window then shows its notch.`,
     flow: ["κ test on a day", "first ✗", "M turned", "notch = window"],
-    nuances: `<ul><li>The notch is on the ring, so what we learn is a window letter. It does not depend on the ring setting, only on which letter was in the window at that press.</li><li>The test assumes every step of M changes &theta;. For Enigma I's rotors that is true at every position.</li><li>The cycle-shape shortcut (Remark 5.8) can miss a turnover or cannot decide which key it was; the &kappa; test is exact because it uses the actual wiring.</li></ul>`,
+    nuances: `<ul><li>The notch is on the ring, so what we learn is a window letter. It does not depend on the ring setting, only on which letter was in the window at that press.</li><li>The test assumes every step of M changes &theta;. For Enigma I's rotors that is true at every position.</li><li>The cycle-shape shortcut (Remark 5.8) can miss a turnover or cannot decide which key it was. The &kappa; test is exact because it uses the actual wiring.</li></ul>`,
   },
   ch7: {
     idea: `A turnover moves M by exactly one place, so we get M's own &kappa;: &chi; = M*<sup>&minus;1</sup>PM*. Combine turnover days and hunt.`,
     flow: ["M moves once", "χ = M*⁻¹PM*", "hunt χ", "M* up to twist"],
-    nuances: `<ul><li>M* = MP<sup>r</sup> is the middle rotor seen through N's twist r, which we do not know yet. It is not M itself.</li><li>Three days give two relations, which is usually enough; the single-cycle check keeps the true &chi;.</li><li>The days used here have no double step and no turnover at the first key.</li></ul>`,
+    nuances: `<ul><li>M* = MP<sup>r</sup> is the middle rotor seen through N's twist r, which we do not know yet. It is not M itself.</li><li>Three days give two relations, which is usually enough. The single-cycle check keeps the true &chi;.</li><li>The days used here have no double step and no turnover at the first key.</li></ul>`,
   },
   ch8: {
     idea: `Peel N, M, L off a day: the reflector is left. It is the same every day, but only if p is right.`,
     flow: ["peel N, M, L", "leftover = reflector", "same each day?", "only the right p"],
-    nuances: `<ul><li>The leftover is the reflector turned by L's twist t, not R itself. That is settled in the next chapter.</li><li>N's twist r cancels from the test, so this step does not need it.</li><li>The two days must have different left positions z; that difference is what exposes a wrong p. This is the situation of Prop 5.15 in the paper, following Vázquez and Jiménez-Seral.</li></ul>`,
+    nuances: `<ul><li>The leftover is the reflector turned by L's twist t, not R itself. That is settled in the next chapter.</li><li>N's twist r cancels from the test, so this step does not need it.</li><li>The two days must have different left positions z. That difference is what exposes a wrong p. This is the situation of Prop 5.15 in the paper, following Vázquez and Jiménez-Seral.</li></ul>`,
   },
   ch9: {
-    idea: `Two days with the same z must agree, which fixes t for each r. t &minus; r stays constant; one free parameter r remains.`,
+    idea: `Two days with the same z must agree, which fixes t for each r. t &minus; r stays constant. One free parameter r remains.`,
     flow: ["pick r", "two days, same z", "only right t agrees", "t − r = δ"],
-    nuances: `<ul><li>This is Prop 5.9 in the case d = 0. Two days in the same month with the same z are enough.</li><li>Different r gives a different R, but every one is a legitimate machine for the traffic seen so far.</li><li>That t &minus; r is constant is stated in the paper; the page shows it numerically for this machine.</li></ul>`,
+    nuances: `<ul><li>This is Prop 5.9 in the case d = 0. Two days in the same month with the same z are enough.</li><li>Different r gives a different R, but every one is a legitimate machine for the traffic seen so far.</li><li>That t &minus; r is constant is stated in the paper. The page shows it numerically for this machine.</li></ul>`,
   },
   ch10: {
     idea: `One twist r is invisible to both months: it is a symmetry of the data. A third rotor order breaks it.`,

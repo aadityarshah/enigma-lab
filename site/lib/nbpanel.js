@@ -94,7 +94,7 @@ export function mountNotebook() {
     [["demo", `This machine (${size.n} letters)`], ["real", "Real data"]].forEach(([k, t]) => h("button", { role: "tab", "aria-selected": String(tab === k), class: tab === k ? "on" : "", text: t, onclick: () => { tab = k; render(); } }, tabs));
     h("p", { class: "nbnote", html: tab === "demo"
       ? "What the engine has checked as you finish chapters of <b>Act IV</b>. A chapter's results appear here once its validator has run, not when you click."
-      : `Real days from the <a href="${SRIP.repo}" target="_blank" rel="noopener">SRIP-2026</a> notebook. Run the steps yourself; each one asks the engine.` }, panel);
+      : `Real days from the <a href="${SRIP.repo}" target="_blank" rel="noopener">SRIP-2026</a> notebook. Run the steps yourself. Each one asks the engine.` }, panel);
     h("details", { class: "nblegend", html: `<summary>The four statuses</summary>${Object.entries(STATUS_TIP).map(([k, t]) => `<p><span class="chip ${k}">${k}</span>${t}</p>`).join("")}<p>Established entries rest on derived ones when the involutions A<sub>i</sub> are among their dependencies: the traffic alone never proves them, so the <em>weakest link</em> is shown.</p>` }, panel);
     if (tab === "real") realControls(panel, s);
     const body = h("div", { class: "nbbody" }, panel);

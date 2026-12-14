@@ -27,7 +27,7 @@ export function mountLesson2(root) {
       },
       {
         kicker: "Try it", title: "One key letter, two cipher letters",
-        say: `Press 1 uses setting A${sub(1)}; press 4 uses A${sub(4)}. Pick a key letter and watch what the eavesdropper sees.`,
+        say: `Press 1 uses setting A${sub(1)}. Press 4 uses A${sub(4)}. Pick a key letter and watch what the eavesdropper sees.`,
         gate: "Try 3 different key letters (0 of 3)",
         hint: `Use the dropdown. Notice the top and middle rows: the same k goes through two different settings.`,
         build: (stage, api) => {

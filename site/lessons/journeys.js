@@ -79,7 +79,7 @@ export const JOURNEYS = {
         no("The letter in N's window", "That is G. The wiring uses the contact at the window."),
         yes("G − r: the window letter minus the ring setting", "Hover the formula to see each part light up in the machine."),
       ] } },
-    recap([`Each key press first turns the rotors, then sends the current through S, N, M, L, R and back.`, `Window = ground setting G; ring r; the wiring feels x = G − r.`, `N turns every press; a notch lets the next rotor turn, and M can double-step.`], "Next: how a doubled key leaks."),
+    recap([`Each key press first turns the rotors, then sends the current through S, N, M, L, R and back.`, `The window shows the ground setting G, the ring is r, and the wiring feels x = G − r.`, `N turns every press, a notch lets the next rotor turn, and M can double-step.`], "Next: how a doubled key leaks."),
   ], "formal"),
 
   // ---------------------------------------------------------------------------------------- 3
@@ -147,7 +147,7 @@ export const JOURNEYS = {
       say: `Rename X${sub(2)}X${sub(1)} by &kappa; and compare.` }, "ch4", [3], "ch4:renamed", () => true, "Press Rename by κ"),
     doCard({ kicker: "From κ to N", title: "Turn the twist", eg: `N, PN and P<sup>2</sup>N all give the same &kappa;. So &kappa; fixes N only up to a rotation.`,
       say: `&kappa; says how N’s cycle sits on P’s, but not at which rotation. Turn the outer ring.` }, "ch4", [4], "dial:peek", () => true, "Turn the dial, then peek at the real twist"),
-    recap([`Only N moves between keys, so neighbouring products differ by κ = N⁻¹PN.`, `Hunt κ among renamings; the single-cycle check leaves one.`, `κ gives N up to a twist r that no message reveals.`], "Next: October gives the left rotor."),
+    recap([`Only N moves between keys, so neighbouring products differ by κ = N⁻¹PN.`, `Hunt κ among renamings. The single-cycle check leaves one.`, `κ gives N up to a twist r that no message reveals.`], "Next: October gives the left rotor."),
   ], "ch5"),
 
   // ---------------------------------------------------------------------------------------- 5
@@ -236,7 +236,7 @@ export const JOURNEYS = {
         no("None", "Both are still unknown."),
         no("One", "Both r and t are free so far."),
       ] }, reveal: R("ch9", 0) },
-    doCard({ kicker: "Try it", title: "Pick r, find t", eg: `r = 0 gives some t<sub>0</sub>; r = 1 gives t<sub>0</sub> + 1; r = 2 gives t<sub>0</sub> + 2.`,
+    doCard({ kicker: "Try it", title: "Pick r, find t", eg: `r = 0 gives some t<sub>0</sub>, r = 1 gives t<sub>0</sub> + 1, and r = 2 gives t<sub>0</sub> + 2.`,
       say: `For each r, only one t makes two October days agree. Try three values of r.` }, "ch9", [1], "ch9:r", (d) => (d.count >= 3 ? true : `Try 3 values of r (${d.count} of 3)`), "Try 3 values of r (0 of 3)"),
     { kicker: "Pattern", title: "What do you notice?",
       say: `Look back at the t you got for each r.`,

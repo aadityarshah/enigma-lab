@@ -91,8 +91,8 @@ export class Notebook {
   // Re-run an entry's own operation on the current values of its dependencies.
   recompute(id) {
     const e = this.raw(id);
-    if (!e.op) throw new Error(`"${id}" was not produced by an operation; use replace()`);
-    for (const d of e.deps) if (this.raw(d).stale) throw new Error(`cannot recompute "${id}": dependency "${d}" is stale; recompute it first`);
+    if (!e.op) throw new Error(`"${id}" was not produced by an operation. Use replace()`);
+    for (const d of e.deps) if (this.raw(d).stale) throw new Error(`cannot recompute "${id}": dependency "${d}" is stale. Recompute it first`);
     const q = this._q(e.op.q);
     this._apply(id, q.compute(this, e.op.params));
     e.depVersions = Object.fromEntries(e.deps.map((d) => [d, this.raw(d).version]));

@@ -1,5 +1,5 @@
 // Chapter 6 (Prop 5.7, Remark 5.8): the kappa test finds the key where the middle rotor turned,
-// and so the right rotor's notch; a double step also gives the middle rotor's notch.
+// and so the right rotor's notch, and a double step also gives the middle rotor's notch.
 import { signal } from "../lib/bus.js";
 import { ALPHABET, peel, mul, conj, equal, cycleType, kappaTest, notchesFromTest, Enigma, dayMachine } from "../../engine/index.js";
 import { h, clear } from "../lib/svg.js";
@@ -42,7 +42,7 @@ export function mountCh6(root) {
     // Cycle-structure version (Remark 5.8).
     const p2 = h("div", { class: "panel" }, root);
     h("h3", { text: "Could cycle shapes alone do it?" }, p2);
-    h("p", { class: "caption", html: `Without &kappa;, one can only compare the cycle shapes C${sub("j")} of X${sub("j+1")}X${sub("j")}. A change from C${sub("j")} to C${sub("j+1")} says the turnover is at key j+1 or j+2; if C${sub("j+2")} differs again it is key j+2, otherwise this cannot decide (Remark 5.8). Shapes can also stay the same across a turnover by coincidence.` }, p2);
+    h("p", { class: "caption", html: `Without &kappa;, one can only compare the cycle shapes C${sub("j")} of X${sub("j+1")}X${sub("j")}. A change from C${sub("j")} to C${sub("j+1")} says the turnover is at key j+1 or j+2. If C${sub("j+2")} differs again it is key j+2, otherwise this cannot decide (Remark 5.8). Shapes can also stay the same across a turnover by coincidence.` }, p2);
     const shapes = h("div", {}, p2);
 
     async function show(i) {

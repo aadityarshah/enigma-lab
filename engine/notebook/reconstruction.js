@@ -18,10 +18,10 @@ import { Notebook } from "./notebook.js";
 
 export const ASSUMPTIONS = [
   "The day keys (plugboard, ring settings, ground settings) are known for every day used.",
-  "The middle rotor is the same rotor, in the middle position, in both months (September L, M, N; October N, M, L).",
+  "The middle rotor is the same rotor, in the middle position, in both months (September L, M, N and October N, M, L).",
   "All messages of a day start from the day's ground setting, so the six indicator keys of a day share one machine state.",
-  "Indicator days used for kappa and the twists are quiet: no turnover during the six keys; no turnover at the first key.",
-  "theta changes at every middle or left step (checked exhaustively for the Enigma I wirings; not a theorem for arbitrary wirings).",
+  "Indicator days used for kappa and the twists are quiet: no turnover during the six keys. No turnover at the first key.",
+  "theta changes at every middle or left step (checked exhaustively for the Enigma I wirings, not a theorem for arbitrary wirings).",
 ];
 
 const mod = (a, n) => ((a % n) + n) % n;
@@ -159,7 +159,7 @@ export const CATALOGUE = {
       const pr = nb.raw(key("pairing", d)).value.pairs;
       const forced = [0, 1, 2].map((k) => alignmentFor(pr[k], letter, ind[k]));
       const ok = forced.every(Boolean);
-      return { ok, determines: false, reason: ok ? "consistent with the cycle structure; a hypothesis is not proved by consistency" : "contradicts the cycle structure of a product", evidence: { forced } };
+      return { ok, determines: false, reason: ok ? "consistent with the cycle structure, which does not prove it" : "contradicts the cycle structure of a product", evidence: { forced } };
     },
   },
   A: {
@@ -199,7 +199,7 @@ export const CATALOGUE = {
         products = [0, 1, 2].every((k) => { const prod = mul(As[k + 3], As[k]); return Y[k].every((v, c) => v < 0 || prod[c] === v); });
       }
       const ok = proper && products;
-      return { ok, determines: false, reason: ok ? "proper involutions matching the observed products; these conditions do not single out one factorisation" : "not a valid set of proper involutions for the traffic",
+      return { ok, determines: false, reason: ok ? "proper involutions matching the observed products. These conditions do not single out one factorisation" : "not a valid set of proper involutions for the traffic",
         evidence: { proper, products } };
     },
   },
@@ -261,7 +261,7 @@ export const CATALOGUE = {
     },
     status0: "derived", kind: "struct", stage: 6,
     quantity: ({ rotor }) => `notch of ${rotor}`,
-    meaning: "The window letter at which this rotor kicks its left neighbour. The right rotor's notch from the first break of the kappa test; the middle rotor's from a double step.",
+    meaning: "The window letter at which this rotor kicks its left neighbour. The right rotor's notch from the first break of the kappa test. The middle rotor's from a double step.",
     compute: (nb, { rotor, days }) => {
       const n = n_(nb), per = {};
       for (const d of days) {
@@ -342,7 +342,7 @@ export const CATALOGUE = {
   Mstar: {
     id: () => "Mstar", deps: () => ["chi"], status0: "derived", kind: "class", stage: 7,
     quantity: () => "M* up to twist",
-    meaning: "M* = M P^r: the middle rotor seen through the right rotor's twist, known up to M* -> P^p M*. The position p is fixed in stage 8; r stays unresolved.",
+    meaning: "M* = M P^r: the middle rotor seen through the right rotor's twist, known up to M* -> P^p M*. The position p is fixed in stage 8, and r stays unresolved.",
     compute: (nb) => ({ rep: rotorFromKappa(resolvedValue(nb, "chi", "chi"), 0), side: "left", param: "p", n: n_(nb) }),
     check: (nb, e) => checkClass(nb, e, resolvedValue(nb, "chi", "chi")),
   },
@@ -353,7 +353,7 @@ export const CATALOGUE = {
     deps: ({ days }) => [...days.flatMap((d) => [key("A", d), key("day", d)]), "rotor:L", "rotor:N", "Mstar", "notch:N", "notch:M"],
     status0: "candidate", kind: "set", stage: 8,
     quantity: () => "p",
-    meaning: "Where M* sits in its class: M* = P^p M*0. With the right p, B(p) = P^-t R P^t is the same on every day; with a wrong p, two days with different z disagree.",
+    meaning: "Where M* sits in its class: M* = P^p M*0. With the right p, B(p) = P^-t R P^t is the same on every day. With a wrong p, two days with different z disagree.",
     compute: (nb, { days }) => {
       const n = n_(nb);
       const rows = pRows(nb, days);

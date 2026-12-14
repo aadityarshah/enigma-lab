@@ -106,6 +106,14 @@ const all = document.getElementById("allrefs");
 all.innerHTML = Object.values(REFS).map((r) => `<li>${r.ours ? '<span class="tag">ours</span> ' : ""}${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.cite}</a>` : r.cite}<span class="why">${r.note}</span></li>`).join("");
 
 function paintProgress() {
+  // The home button continues where the reader stopped.
+  const todo = [...nav.querySelectorAll("a:not(.plan)")].find((a) => !a.classList.contains("done"));
+  const cta = document.getElementById("cta");
+  if (cta && todo) {
+    const started = nav.querySelector("a.done");
+    cta.href = todo.hash;
+    cta.innerHTML = started ? `Continue: ${todo.querySelector("span")?.textContent || "next"} &rarr;` : "Begin with the problem &rarr;";
+  }
   home.querySelectorAll(".card").forEach((c) => {
     const id = c.getAttribute("href").slice(1);
     const done = localStorage.getItem(`lesson-${id}-finished`) === "1";
@@ -127,6 +135,9 @@ function route() {
     mounted.add(page.id);
     mounts[page.id](page.querySelector(".mount"));
   }
+  const links = [...nav.querySelectorAll("a:not(.plan)")];
+  const k = links.findIndex((a) => a.hash === "#" + page.id);
+  document.getElementById("where").textContent = k >= 0 ? `${k + 1} of ${links.length} \u00b7 ${links[k].querySelector("span")?.textContent || ""}` : "Contents";
   window.scrollTo(0, 0);
   document.title = (page.dataset.title ? page.dataset.title + " · " : "") + "Enigma Lab";
 }

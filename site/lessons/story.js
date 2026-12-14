@@ -62,7 +62,7 @@ export const story = (root) => run(root, "story", [
     build: (stage) => {
       const f = fact(size.n);
       h("div", { class: "bigfig", html: `${size.n}! = ${size.n <= 10 ? f.toString() : sci(f)}` }, stage);
-      line(stage, size.n === 10 ? "On the 10-letter machine used here this is small; for the real alphabet it is not." : "Per rotor. Three rotors and a reflector multiply this further.");
+      line(stage, size.n === 10 ? "On the 10-letter machine used here this is small. For the real alphabet it is not." : "Per rotor. Three rotors and a reflector multiply this further.");
     },
     choice: { q: "At a billion tries a second, how long would 26! tries take for one rotor?", options: [
       no("About a day", "A day is under 10<sup>14</sup> tries at that speed."),
@@ -77,7 +77,7 @@ export const story = (root) => run(root, "story", [
       line(stage, `c${sub(1)} and c${sub(4)} are two enciphered copies of the same letter.`);
     },
     choice: { q: "What makes this useful to an eavesdropper?", options: [
-      yes("The relation holds for every message of the day, so it can be learned from many messages", "Many messages give many pairs (c" + sub(1) + ", c" + sub(4) + "); together they pin down a permutation, without knowing any key."),
+      yes("The relation holds for every message of the day, so it can be learned from many messages", "Many messages give many pairs (c" + sub(1) + ", c" + sub(4) + "). Together they pin down a permutation, without knowing any key."),
       no("It reveals the key directly", "It does not: it reveals a relation, and the key stays secret."),
       no("It lets you skip the day keys", "No: the day keys are still needed later."),
     ] } },
@@ -130,7 +130,7 @@ export const perm = (root) => run(root, "perm", [
       no("Ten cycles of length 1", "That is the identity: every letter fixed."),
     ] } },
   { kicker: "Conjugation", title: "Rename the letters", eg: "a = (A B C) and c sends A, B, C to D, E, F. Then cac<sup>&minus;1</sup> = (D E F).",
-    say: `Rename the letters with <b>c</b>. Then <b>cac<sup>&minus;1</sup></b> does what a does, with new names. The cycle <i>shape</i> stays; only the letters change.`,
+    say: `Rename the letters with <b>c</b>. Then <b>cac<sup>&minus;1</sup></b> does what a does, with new names. The cycle <i>shape</i> stays. Only the letters change.`,
     build: (stage, api) => {
       const n = api.n, r = rng(53), a = randPerm(r, n), cs = [randPerm(r, n), randPerm(r, n), randPerm(r, n)];
       const fig = h("div", {}, stage), out = line(stage, "Pick a relabelling c.");
@@ -159,9 +159,9 @@ export const perm = (root) => run(root, "perm", [
       no("Nothing", "The pairing is forced: it is a theorem about products of two proper involutions."),
     ] } },
   recap([
-    `A <b>permutation</b> rearranges letters; <b>ab</b> means b first, then a, and order matters.`,
-    `Every permutation splits into <b>cycles</b>; their lengths are its cycle type.`,
-    `An <b>involution</b> swaps letters in pairs; Enigma at one key press is one.`,
+    `A <b>permutation</b> rearranges letters. <b>ab</b> means b first, then a, and order matters.`,
+    `Every permutation splits into <b>cycles</b>. Their lengths are its cycle type.`,
+    `An <b>involution</b> swaps letters in pairs. Enigma at one key press is one.`,
     `<b>Conjugation</b> cac<sup>&minus;1</sup> renames letters and keeps the cycle type.`,
     `A product of two involutions has its cycles in <b>equal pairs</b>.`,
   ], "Next: the machine itself, and how each key press is exactly such a permutation."),
@@ -189,7 +189,7 @@ export const formal = (root) => run(root, "formal", [
     },
     choice: { q: "What does Act II say about the cycles of A4A1?", options: [
       yes("They come in equal-length pairs", "It is a product of two proper involutions: the pairing fact."),
-      no("They are all of length 2", "That would make A4A1 an involution; in general it is not."),
+      no("They are all of length 2", "That would make A4A1 an involution. In general it is not."),
       no("There is only one cycle", "Not in general: the cycle type depends on the key presses."),
     ] } },
   { kicker: "The problem, exactly", title: "Given, sought, assumed",
@@ -198,7 +198,7 @@ export const formal = (root) => run(root, "formal", [
       const dl = h("dl", { class: "given" }, stage);
       [["Given", `the day keys (S, ring and ground settings) of two months, and each day's intercepted doubled indicators`],
         ["Sought", `the permutations L, M, N and R`],
-        ["Assumed", `the middle rotor is the same rotor, in the middle position, in both months; September order L, M, N, October order N, M, L`]].forEach(([a, b]) => { h("dt", { text: a }, dl); h("dd", { html: b }, dl); });
+        ["Assumed", `the middle rotor is the same rotor, in the middle position, in both months. September order L, M, N, October order N, M, L`]].forEach(([a, b]) => { h("dt", { text: a }, dl); h("dd", { html: b }, dl); });
     },
     choice: { q: "Which input would break the assumptions?", options: [
       no("A day with a different plugboard", "Plugboards vary by day and are given."),
@@ -214,8 +214,8 @@ export const formal = (root) => run(root, "formal", [
       no("Millions", "The traffic carries far more information than that."),
     ] } },
   recap([
-    `A key press is a permutation &pi;; the day keys give everything but the wirings of <b>L, M, N, R</b>.`,
-    `Six presses give six involutions A${sub(1)}&hellip;A${sub(6)}; the traffic shows their products.`,
+    `A key press is a permutation &pi;. The day keys give everything but the wirings of <b>L, M, N, R</b>.`,
+    `Six presses give six involutions A${sub(1)}&hellip;A${sub(6)}. The traffic shows their products.`,
     `The answer is found <b>up to a twist</b>, and then pinned down.`,
   ], "Next: the solution, one proposition at a time."),
 ], "ch2");

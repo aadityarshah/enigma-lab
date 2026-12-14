@@ -14,7 +14,7 @@
 </head>
 <body>
 <button class="skip" id="skip">Skip to content</button>
-<button class="menubtn" id="menubtn" aria-label="Open contents">&#9776; <span>Contents</span></button>
+<button class="menubtn" id="menubtn" aria-label="Open contents">&#9776; <span id="where">Contents</span></button>
 <aside class="rail" id="side" aria-label="Contents">
   <div class="rail-top">
     <a class="brand" href="#" aria-label="Enigma Lab, home">
@@ -42,18 +42,8 @@
         <p class="kicker">An interactive laboratory</p>
         <h1>Recovering Enigma rotor wirings</h1>
         <p class="lede">How the rotor wirings of Enigma can be recovered from traffic alone, step by step, on a machine hidden in your browser.</p>
-        <p class="cta-row"><a class="cta" href="#story">Begin with the problem &rarr;</a></p>
-        <ol class="path" aria-label="The path"><li><a href="#story"><b>I</b> The problem</a></li><li><a href="#perm"><b>II</b> The mathematics</a></li><li><a href="#ch1"><b>III</b> The machine, formalised</a></li><li><a href="#ch2"><b>IV</b> The solution</a></li></ol>
-        <p class="note">Starts with 10 letters so every permutation fits on screen. Switch to 26 in the sidebar.</p>
+        <p class="cta-row"><a class="cta" id="cta" href="#story">Begin with the problem &rarr;</a></p>
       </div>
-      <aside class="scope panel" aria-label="Given, sought and scope">
-        <h3>What is given, what is sought</h3>
-        <dl>
-          <dt>Given</dt><dd>The day keys and each day's doubled indicators, as for the Polish cryptanalysts.</dd>
-          <dt>Sought</dt><dd>The three rotor wirings and the reflector.</dd>
-          <dt>Scope</dt><dd>The middle rotor is the same in both months, and stays in the middle.</dd>
-        </dl>
-      </aside>
     </div>
     <div class="envs" id="envs"></div>
     <div class="home-foot">
@@ -79,7 +69,7 @@
     <div class="mount" id="m1"></div>
   </section>
 
-  <section class="page chapter" id="formal" data-title="The problem, exactly" data-blurb="A key press as a permutation; given, sought and assumed.">
+  <section class="page chapter" id="formal" data-title="The problem, exactly" data-blurb="A key press as a permutation, with what is given, sought and assumed.">
     <header class="ch-head"><p class="kicker">Act III &middot; Formalising</p><h2>The problem, exactly</h2></header>
     <p class="lede">Now the machine is a product of permutations, and the question can be stated without the story.</p>
     <div class="mount" id="m-formal"></div>
@@ -129,7 +119,7 @@
 
   <section class="page chapter" id="ch9" data-title="Right twist and reflector" data-blurb="Prop 5.9: October ties L's twist to N's, and R drops out.">
     <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Right twist and reflector</h2></header>
-    <p class="lede">October fixes L's twist; the reflector is what is left.</p>
+    <p class="lede">October fixes L's twist, and the reflector is what is left.</p>
     <div class="mount" id="m9"></div>
   </section>
 
@@ -159,7 +149,7 @@
 
 <footer>
   <p>Accompanies <em>Determining Rotor Wirings</em> (Aaditya Shah and Jonah Weinbaum, 2026). The attack on doubled
-    indicators is Rejewski's; the wiring-recovery steps follow the paper's reconstruction, with Prop 5.15 following
+    indicators is Rejewski's, and the wiring-recovery steps follow the paper's reconstruction, with Prop 5.15 following
     Vázquez and Jiménez-Seral (2018).</p>
 </footer>
 <script type="module" src="site/main.js"></script>

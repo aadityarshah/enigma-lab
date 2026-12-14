@@ -142,14 +142,14 @@ export function mountCh1(root) {
     // Turnover.
     const tp2 = h("div", { class: "panel" }, root);
     h("h3", { text: "Turnover: when and why a rotor turns" }, tp2);
-    h("p", { html: `The right rotor N turns on every key press. It does not turn the others by itself; a rotor with a notch (the orange tab) decides when its neighbour on the left joins in. When N's window shows its notch letter, the pawl behind M drops into the notch, and the next press turns M too. The same happens between M and L.` }, tp2);
-    h("p", { html: `This is an odometer, with one quirk. The pawl that turns L sits in M's notch and pushes M as well, so when M is at its notch, M turns again on the next press (the <b>double step</b>). Rules, using the window letters before the press: <b>N always turns; M turns if N is at its notch or M is at its own notch; L turns if M is at its notch.</b>` }, tp2);
+    h("p", { html: `The right rotor N turns on every key press. It does not turn the others by itself. A rotor with a notch (the orange tab) decides when its neighbour on the left joins in. When N's window shows its notch letter, the pawl behind M drops into the notch, and the next press turns M too. The same happens between M and L.` }, tp2);
+    h("p", { html: `This is an odometer, with one quirk. The pawl that turns L sits in M's notch and pushes M as well, so when M is at its notch, M turns again on the next press (the <b>double step</b>). Rules, using the window letters before the press: <b>N always turns. M turns if N is at its notch or M is at its own notch. L turns if M is at its notch.</b>` }, tp2);
     ui.tt = h("table", { class: "turntab" }, tp2);
     const tb = h("div", { class: "row", style: "justify-content:center" }, tp2);
     h("button", { class: "primary", text: "Press a key (A)", onclick: () => press(0) }, tb);
     h("button", { class: "b-notch", text: "Put N just before its notch", onclick: () => jump([null, null, mod(e.notches.N - 1, n)]) }, tb);
     h("button", { class: "b-double", text: "Set up a double step", onclick: () => jump([null, mod(e.notches.M - 1, n), e.notches.N]) }, tb);
-    h("p", { class: "caption dupe", html: `After "Set up a double step", press twice: first M turns because N was at its notch, then M turns again because M itself is at its notch, and L turns with it. Why does the real machine do this? The pawls and notched rings make it unavoidable, and the paper's eqs. (1)&ndash;(3) are exactly these rules. The ring setting does not change which window letter triggers a turnover, because the notch is on the ring; it changes which core contact is in use when it happens.` }, tp2);
+    h("p", { class: "caption dupe", html: `After "Set up a double step", press twice: first M turns because N was at its notch, then M turns again because M itself is at its notch, and L turns with it. Why does the real machine do this? The pawls and notched rings make it unavoidable, and the paper's eqs. (1)&ndash;(3) are exactly these rules. The ring setting does not change which window letter triggers a turnover, because the notch is on the ring. It changes which core contact is in use when it happens.` }, tp2);
 
     // The formula.
     const eqp = h("div", { class: "panel" }, root);
@@ -160,7 +160,7 @@ export function mountCh1(root) {
     h("summary", { text: "Show the math" }, det);
     h("div", { class: "math", html: `
       <p>P is the shift A&rarr;B&rarr;C&rarr;&hellip;. A rotor N turned x places acts as ${pow("P", "-x")}N${pow("P", "x")}: shift into the rotor's own frame, go through its wiring, shift back. That is eq. (4) of the paper, with settings (z, y, x) for (L, M, N).</p>
-      <p>Before each key, the rotors step: N always; M if N's window shows its notch, or if M's window shows its own notch (the double step); L if M's window shows its notch. This is eqs. (1)&ndash;(3).</p>
+      <p>Before each key, the rotors step: N always, M if N's window shows its notch or if M's window shows its own notch (the double step), and L if M's window shows its notch. This is eqs. (1)&ndash;(3).</p>
       <p>Every key's permutation is an involution with no fixed points: R is, and conjugating keeps that. So a letter never encrypts to itself.</p>` }, det);
 
     for (const r of ["L", "M", "N"]) drawRotor(r, e.settings()[ROTOR_SLOT[r]], 0);
