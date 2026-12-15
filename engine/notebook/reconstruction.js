@@ -239,13 +239,13 @@ export const CATALOGUE = {
     check: (nb, e) => checkClass(nb, e, resolvedValue(nb, key("kappa", RIGHT_ROTOR_MONTH[e.op.params.name]), "kappa")),
   },
 
-  // Stage 6: Prop 5.7.
+  // Stage 6: Prop 5.3.
   holds: {
     id: ({ day: d }) => key("holds", d),
     deps: ({ day: d }, nb) => [key("A", d), key("day", d), key("kappa", nb.raw(key("day", d)).value.month)],
     status0: "derived", kind: "struct", stage: 6,
     quantity: ({ day: d }) => `kappa test (${d})`,
-    meaning: "For relation j: does X_(j+1) = kappa X_j kappa^-1 hold? It fails exactly where the middle or left rotor moved (Prop 5.7).",
+    meaning: "For relation j: does X_(j+1) = kappa X_j kappa^-1 hold? It fails exactly where the middle or left rotor moved (Prop 5.3).",
     compute: (nb, { day: d }) => {
       const dd = day(nb, d), n = n_(nb);
       return { holds: kappaTest(A(nb, d), dd.S, absStart(dd, n)[2], resolvedValue(nb, key("kappa", dd.month), "kappa")) };
@@ -301,7 +301,7 @@ export const CATALOGUE = {
     },
   },
 
-  // Stage 7: Prop 5.12.
+  // Stage 7: Prop 5.5.
   chi: {
     id: () => "chi",
     deps: ({ days }) => [...days.flatMap((d) => [key("A", d), key("day", d), key("holds", d)]), "rotor:N", "notch:N", "notch:M"],
@@ -314,7 +314,7 @@ export const CATALOGUE = {
         const dd = day(nb, d), t = notchesFromTest(nb.raw(key("holds", d)).value.holds, dd.ground, n);
         if (dd.month !== "sep") throw new Error(`turnover day "${d}" must be a September day`);
         if (!t.turnoverKey || t.turnoverKey < 2) throw new Error(`day "${d}" has no usable turnover (none seen, or at the first key)`);
-        if (t.nM !== undefined) throw new Error(`day "${d}" has a double step: Prop 5.12 needs plain turnover days`);
+        if (t.nM !== undefined) throw new Error(`day "${d}" has a double step: Prop 5.5 needs plain turnover days`);
         if (t.nN !== nN) throw new Error(`day "${d}" disagrees with the notch of N`);
         const j1 = t.turnoverKey - 2, As = A(nb, d);
         return hats(As[j1], As[j1 + 1], dd.S, N0, settingsAfter(nb, d, j1 + 1));
@@ -347,7 +347,7 @@ export const CATALOGUE = {
     check: (nb, e) => checkClass(nb, e, resolvedValue(nb, "chi", "chi")),
   },
 
-  // Stage 8: Def 5.14, Prop 5.15.
+  // Stage 8: Method 5.8.
   p: {
     id: () => "p",
     deps: ({ days }) => [...days.flatMap((d) => [key("A", d), key("day", d)]), "rotor:L", "rotor:N", "Mstar", "notch:N", "notch:M"],
@@ -386,13 +386,13 @@ export const CATALOGUE = {
     },
   },
 
-  // Stage 9: Prop 5.9.
+  // Stage 9: Method 5.6.
   delta: {
     id: () => "delta",
     deps: ({ days }) => [...days.flatMap((d) => [key("A", d), key("day", d)]), "rotor:L", "Mstar", "p", "notch:L", "notch:M"],
     status0: "candidate", kind: "struct", stage: 9,
     quantity: () => "delta = t - r",
-    meaning: "In October (order N, M, L) each value of N's twist r gives M exactly, and then only one twist t of L makes two days with equal z agree. Prop 5.9: t - r is the same for every r.",
+    meaning: "In October (order N, M, L) each value of N's twist r gives M exactly, and then only one twist t of L makes two days with equal z agree. Method 5.6: t - r is the same for every r.",
     compute: (nb, { days }) => {
       const n = n_(nb), p = resolvedValue(nb, "p", "p"), rows = octRows(nb, days), Ms0 = repOf(nb, "Mstar"), L0 = repOf(nb, "rotor:L");
       const perR = [...Array(n).keys()].map((r) => {
@@ -412,7 +412,7 @@ export const CATALOGUE = {
     },
   },
 
-  // Stage 10: Prop 5.2.
+  // Stage 10: Theorem 5.1(b).
   machines: {
     id: () => "machines",
     deps: ({ days, sepDay }) => [key("A", sepDay), key("day", sepDay), ...days.map((d) => key("A", d)), ...days.map((d) => key("day", d)),

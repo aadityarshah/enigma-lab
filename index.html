@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="site/style/tokens.css">
 <link rel="stylesheet" href="site/style/widgets.css">
 <link rel="stylesheet" href="site/style/shell.css">
-<link rel="stylesheet" href="site/style/notebook.css">
+<link rel="stylesheet" href="site/style/nbpage.css">
 <link rel="icon" href="data:,">
 </head>
 <body>
@@ -99,43 +99,46 @@
     <div class="mount" id="m5"></div>
   </section>
 
-  <section class="page chapter" id="ch6" data-title="Finding the notches" data-blurb="Prop 5.7: where the κ test breaks, the middle rotor moved.">
+  <section class="page chapter" id="ch6" data-title="Finding the notches" data-blurb="Prop 5.3: where the κ test breaks, the middle rotor moved.">
     <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Finding the notches</h2></header>
     <p class="lede">The &kappa; test breaks where the middle rotor turned.</p>
     <div class="mount" id="m6"></div>
   </section>
 
-  <section class="page chapter" id="ch7" data-title="Middle rotor" data-blurb="Prop 5.12: a turnover is the middle rotor's only appearance.">
+  <section class="page chapter" id="ch7" data-title="Middle rotor" data-blurb="Prop 5.5: a turnover is the middle rotor's only appearance.">
     <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The middle rotor</h2></header>
     <p class="lede">A turnover is the middle rotor's one appearance.</p>
     <div class="mount" id="m7"></div>
   </section>
 
-  <section class="page chapter" id="ch8" data-title="Fixing the twist p" data-blurb="Prop 5.15: only one twist makes two days agree.">
+  <section class="page chapter" id="ch8" data-title="Fixing the twist p" data-blurb="Method 5.8: only one twist makes two days agree.">
     <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Fixing the twist p</h2></header>
     <p class="lede">Only one twist p makes two days agree.</p>
     <div class="mount" id="m8"></div>
   </section>
 
-  <section class="page chapter" id="ch9" data-title="Right twist and reflector" data-blurb="Prop 5.9: October ties L's twist to N's, and R drops out.">
+  <section class="page chapter" id="ch9" data-title="Right twist and reflector" data-blurb="Method 5.6: October ties L's twist to N's, and R drops out.">
     <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Right twist and reflector</h2></header>
     <p class="lede">October fixes L's twist, and the reflector is what is left.</p>
     <div class="mount" id="m9"></div>
   </section>
 
-  <section class="page chapter" id="ch10" data-title="The last ambiguity" data-blurb="Prop 5.2: many machines, one test message.">
+  <section class="page chapter" id="ch10" data-title="The last ambiguity" data-blurb="Theorem 5.1(b): many machines, one test message.">
     <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The last ambiguity</h2></header>
     <p class="lede">One twist, r, is still free, and no amount of September or October traffic can fix it. Only an outside fact can.</p>
     <div class="mount" id="m10"></div>
   </section>
 
-  <section class="page stub" id="math" data-title="Permutation lab" data-blurb="Planned: a free-standing workspace for permutations.">
-    <p class="kicker">Explore</p>
-    <h2>Permutation lab</h2>
-    <span class="status">Planned</span>
-    <p class="lede">A free workspace for the algebra the reconstruction rests on, independent of Enigma.</p>
-    <p>It will let you build any permutation, compose it with another and compare AB with BA, read off the cycle decomposition, conjugate, and test for involutions. It is not built yet.</p>
-    <p class="note">Until then each idea is introduced where it is first needed: cycles and the pairing of cycles in chapter 3, conjugation in chapter 4.</p>
+  <section class="page" id="math" data-title="Permutation lab" data-blurb="Two permutations of your own: compose them, read off the cycles, conjugate.">
+    <header class="ch-head"><p class="kicker">Explore</p><h2>Permutation lab</h2></header>
+    <p class="lede">Type two permutations, A and B, and see what combining them does.</p>
+    <div class="mount" id="mexplore"></div>
+  </section>
+
+  <section class="page" id="nbk" data-title="Notebook" data-blurb="The whole recovery as a notebook: from indicators to the rotors, the reflector and the notches, with the code of every cell.">
+    <header class="ch-head"><p class="kicker">Explore</p><h2>Notebook</h2></header>
+    <p class="lede">Run the whole recovery cell by cell, from intercepted indicators to the finished machine. Every cell has its code underneath: open it to see exactly what runs.</p>
+    <div class="mount" id="mnotebook"></div>
   </section>
 
   <section class="page stub" id="challenge" data-title="Unknown machine" data-blurb="Planned: recover an unknown machine yourself.">
@@ -149,7 +152,7 @@
 
 <footer>
   <p>Accompanies <em>Determining Rotor Wirings</em> (Aaditya Shah and Jonah Weinbaum, 2026). The attack on doubled
-    indicators is Rejewski's, and the wiring-recovery steps follow the paper's reconstruction, with Prop 5.15 following
+    indicators is Rejewski's, and the wiring-recovery steps follow the paper's reconstruction, with Method 5.8 following
     Vázquez and Jiménez-Seral (2018).</p>
 </footer>
 <script type="module" src="site/main.js"></script>

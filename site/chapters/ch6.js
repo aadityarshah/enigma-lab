@@ -1,4 +1,4 @@
-// Chapter 6 (Prop 5.7, Remark 5.8): the kappa test finds the key where the middle rotor turned,
+// Chapter 6 (Prop 5.3, Remark 5.4): the kappa test finds the key where the middle rotor turned,
 // and so the right rotor's notch, and a double step also gives the middle rotor's notch.
 import { signal } from "../lib/bus.js";
 import { ALPHABET, peel, mul, conj, equal, cycleType, kappaTest, notchesFromTest, Enigma, dayMachine } from "../../engine/index.js";
@@ -24,7 +24,7 @@ export function mountCh6(root) {
     ];
     const p0 = h("div", { class: "panel" }, root);
     h("h3", { text: "The test" }, p0);
-    h("p", { class: "caption", html: `For each key compute X${sub("i")} = P<sup>x+i</sup>SA${sub("i")}S<sup>−1</sup>P<sup>−(x+i)</sup> as if only the right rotor moved. While the middle and left rotors stand still, &theta; is the same and X${sub("i+1")} = &kappa;X${sub("i")}&kappa;<sup>−1</sup> with the &kappa; from chapter 4. When the middle rotor turns, &theta; changes, and the relation breaks. (Prop 5.7 assumes every step of the middle or left rotor changes &theta;. For Enigma I that holds at every position.)` }, p0);
+    h("p", { class: "caption", html: `For each key compute X${sub("i")} = P<sup>x+i</sup>SA${sub("i")}S<sup>−1</sup>P<sup>−(x+i)</sup> as if only the right rotor moved. While the middle and left rotors stand still, &theta; is the same and X${sub("i+1")} = &kappa;X${sub("i")}&kappa;<sup>−1</sup> with the &kappa; from chapter 4. When the middle rotor turns, &theta; changes, and the relation breaks. (Prop 5.3 assumes every step of the middle or left rotor changes &theta;. For Enigma I that holds at every position.)` }, p0);
     const tabs = h("div", { class: "tabs" }, p0);
     const tbtn = days.map((d, i) => h("button", { text: d.name, onclick: () => show(i) }, tabs));
     const view = h("div", {}, p0);
@@ -39,10 +39,10 @@ export function mountCh6(root) {
     };
     refreshFound();
 
-    // Cycle-structure version (Remark 5.8).
+    // Cycle-structure version (Remark 5.4).
     const p2 = h("div", { class: "panel" }, root);
     h("h3", { text: "Could cycle shapes alone do it?" }, p2);
-    h("p", { class: "caption", html: `Without &kappa;, one can only compare the cycle shapes C${sub("j")} of X${sub("j+1")}X${sub("j")}. A change from C${sub("j")} to C${sub("j+1")} says the turnover is at key j+1 or j+2. If C${sub("j+2")} differs again it is key j+2, otherwise this cannot decide (Remark 5.8). Shapes can also stay the same across a turnover by coincidence.` }, p2);
+    h("p", { class: "caption", html: `Without &kappa;, one can only compare the cycle shapes C${sub("j")} of X${sub("j+1")}X${sub("j")}. A change from C${sub("j")} to C${sub("j+1")} says the turnover is at key j+1 or j+2. If C${sub("j+2")} differs again it is key j+2, otherwise this cannot decide (Remark 5.4). Shapes can also stay the same across a turnover by coincidence.` }, p2);
     const shapes = h("div", {}, p2);
 
     async function show(i) {

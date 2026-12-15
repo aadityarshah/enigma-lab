@@ -24,7 +24,7 @@ export function recoverMiddleFixed(phys, days) {
   out.kappaL = kL[0];
   out.L0 = rotorFromKappa(out.kappaL, 0);
 
-  // Prop 5.7 on the turnover days, then Prop 5.12.
+  // Prop 5.3 on the turnover days, then Prop 5.5.
   out.turn = days.turnovers.map((d) => {
     const dd = dayData(phys, d);
     const t = notchesFromTest(kappaTest(dd.As, d.S, dd.start[2], out.kappaN), d.ground, n);
@@ -44,7 +44,7 @@ export function recoverMiddleFixed(phys, days) {
   out.chi = chi.nCycles[0];
   out.Ms0 = rotorFromKappa(out.chi, 0);
 
-  // Prop 5.15: p from two September days with different z.
+  // Method 5.8: p from two September days with different z.
   const bd = days.bPair.map((d) => ({ d, dd: dayData(phys, d) }));
   const Bs = (p) => bd.map(({ d, dd }) => Bstar(p, dd.As[0], d.S, out.L0, out.Ms0, out.N0, dd.sets[0]));
   out.pOk = [...Array(n).keys()].filter((p) => { const [a, b] = Bs(p); return equal(a, b); });
@@ -52,7 +52,7 @@ export function recoverMiddleFixed(phys, days) {
   out.p = out.pOk[0];
   out.Bp = Bs(out.p)[0];
 
-  // Prop 5.9 in October for each r: t, then R; candidate machines.
+  // Method 5.6 in October for each r: t, then R; candidate machines.
   const td = days.tPair.map((d) => ({ d, dd: dayData(phys, d) }));
   out.candidates = [];
   for (let r = 0; r < n; r++) {

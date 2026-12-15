@@ -149,7 +149,7 @@ export function mountCh1(root) {
     h("button", { class: "primary", text: "Press a key (A)", onclick: () => press(0) }, tb);
     h("button", { class: "b-notch", text: "Put N just before its notch", onclick: () => jump([null, null, mod(e.notches.N - 1, n)]) }, tb);
     h("button", { class: "b-double", text: "Set up a double step", onclick: () => jump([null, mod(e.notches.M - 1, n), e.notches.N]) }, tb);
-    h("p", { class: "caption dupe", html: `After "Set up a double step", press twice: first M turns because N was at its notch, then M turns again because M itself is at its notch, and L turns with it. Why does the real machine do this? The pawls and notched rings make it unavoidable, and the paper's eqs. (1)&ndash;(3) are exactly these rules. The ring setting does not change which window letter triggers a turnover, because the notch is on the ring. It changes which core contact is in use when it happens.` }, tp2);
+    h("p", { class: "caption dupe", html: `After "Set up a double step", press twice: first M turns because N was at its notch, then M turns again because M itself is at its notch, and L turns with it. Why does the real machine do this? The pawls and notched rings make it unavoidable, and the paper's stepping rule, eq. (2), and absolute settings, eq. (3), are exactly these rules. The ring setting does not change which window letter triggers a turnover, because the notch is on the ring. It changes which core contact is in use when it happens.` }, tp2);
 
     // The formula.
     const eqp = h("div", { class: "panel" }, root);
@@ -159,8 +159,8 @@ export function mountCh1(root) {
     const det = h("details", {}, eqp);
     h("summary", { text: "Show the math" }, det);
     h("div", { class: "math", html: `
-      <p>P is the shift A&rarr;B&rarr;C&rarr;&hellip;. A rotor N turned x places acts as ${pow("P", "-x")}N${pow("P", "x")}: shift into the rotor's own frame, go through its wiring, shift back. That is eq. (4) of the paper, with settings (z, y, x) for (L, M, N).</p>
-      <p>Before each key, the rotors step: N always, M if N's window shows its notch or if M's window shows its own notch (the double step), and L if M's window shows its notch. This is eqs. (1)&ndash;(3).</p>
+      <p>P is the shift A&rarr;B&rarr;C&rarr;&hellip;. A rotor N turned x places acts as ${pow("P", "-x")}N${pow("P", "x")}: shift into the rotor's own frame, go through its wiring, shift back. That is the paper's turned-rotor notation U<sub>k</sub> = P<sup>&minus;k</sup>UP<sup>k</sup> (eq. 1) in the Enigma equation (eq. 4), with settings (z, y, x) for (L, M, N).</p>
+      <p>Before each key, the rotors step: N always, M if N's window shows its notch or if M's window shows its own notch (the double step), and L if M's window shows its notch. This is the stepping rule, eq. (2).</p>
       <p>Every key's permutation is an involution with no fixed points: R is, and conjugating keeps that. So a letter never encrypts to itself.</p>` }, det);
 
     for (const r of ["L", "M", "N"]) drawRotor(r, e.settings()[ROTOR_SLOT[r]], 0);

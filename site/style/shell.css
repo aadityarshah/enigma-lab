@@ -405,3 +405,36 @@ body:has(#home.show) footer { display: block; }
 .given dt { padding: var(--sp-4) 0 0; font-size: .78rem; }
 .given dd { padding: 4px 0 var(--sp-4); font-size: 1.2rem; line-height: 1.4; border-bottom: 1px solid var(--line); }
 .given dd:last-child { border-bottom: 0; }
+
+/* Explore: the permutation lab */
+#math .ch-head { margin-bottom: var(--sp-2); }
+#math .lede { margin-bottom: var(--sp-5); }
+.xp-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-4); }
+.xp-top label { font: 600 .78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.xp-top select { max-width: 100%; font-family: var(--sans); }
+.xp-note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .92rem; }
+.xp-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+@media (min-width: 820px) { .xp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.xp-ed { margin: 0; }
+.xp-head { display: flex; align-items: center; gap: var(--sp-3); }
+.xp-head h3 { margin: 0; font-size: 1.6rem; font-weight: 500; }
+.xp-in { flex: 1; min-width: 0; letter-spacing: .12em; font-size: .95rem; }
+.xp-btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-2); }
+.xp-msg { min-height: 1.4em; margin: 0; font-size: .9rem; color: var(--muted); }
+.xp-msg.bad { color: var(--bad); }
+.xp-fig { margin: var(--sp-2) 0; }
+.xp-facts { margin: 0; font-size: .98rem; line-height: 1.6; }
+.xp-facts b, .xp-list b { font: 600 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: .5em; }
+.xp-res { margin-top: var(--sp-5); }
+.xp-seg { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.xp-seg button { font-family: var(--mono); font-size: 1rem; padding: 6px 16px; }
+.xp-seg button.on { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.xp-out { margin: 0; }
+.xp-how { margin: 0 0 var(--sp-2); color: var(--muted); }
+.xp-str { margin: 0 0 var(--sp-3); font: 500 1.15rem var(--mono); letter-spacing: .12em; overflow-wrap: anywhere; }
+.xp-str span { color: var(--accent); margin-right: .6em; letter-spacing: 0; }
+.xp-list { list-style: none; padding: 0; margin: 0 0 var(--sp-3); font-size: 1.05rem; line-height: 1.55; }
+.xp-list li + li { margin-top: var(--sp-2); }
+.xp-rings { margin-top: var(--sp-3); }
+input.xp-in { background-image: none; padding-right: var(--sp-3); }
+.xp-head h3::before, .xp-head h3::after { content: none; }

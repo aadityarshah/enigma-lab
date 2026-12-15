@@ -75,7 +75,7 @@ export function mountRotorChapter(root, { month, onFound }) {
     setPeel(0);
     const d1 = h("details", {}, p1);
     h("summary", { text: "Show the math" }, d1);
-    h("div", { class: "math", html: `<p>X${sub("i+1")} = ${W}<sup>−1</sup>P&middot;${pw("P", "x+i")}&theta;${pw("P", "−(x+i)")}&middot;P<sup>−1</sup>${W} = (${W}<sup>−1</sup>P${W}) X${sub("i")} (${W}<sup>−1</sup>P<sup>−1</sup>${W}).</p><p>Prop 3.1 uses products of neighbours: X${sub(3)}X${sub(2)} = &kappa;(X${sub(2)}X${sub(1)})&kappa;<sup>−1</sup>, X${sub(4)}X${sub(3)} = &kappa;(X${sub(3)}X${sub(2)})&kappa;<sup>−1</sup>, and more if required (Prop 2.18).</p>` }, d1);
+    h("div", { class: "math", html: `<p>X${sub("i+1")} = ${W}<sup>−1</sup>P&middot;${pw("P", "x+i")}&theta;${pw("P", "−(x+i)")}&middot;P<sup>−1</sup>${W} = (${W}<sup>−1</sup>P${W}) X${sub("i")} (${W}<sup>−1</sup>P<sup>−1</sup>${W}).</p><p>Prop 3.1 uses products of neighbours: X${sub(3)}X${sub(2)} = &kappa;(X${sub(2)}X${sub(1)})&kappa;<sup>−1</sup>, X${sub(4)}X${sub(3)} = &kappa;(X${sub(3)}X${sub(2)})&kappa;<sup>−1</sup>, and more if required (Lemma 2.21).</p>` }, d1);
 
     // Shapes.
     const p2 = h("div", { class: "panel" }, root);

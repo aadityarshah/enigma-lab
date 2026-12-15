@@ -23,9 +23,9 @@ steps follow the paper's reconstruction.
 
 All ten chapters are built, one page each, at 10 and 26 letters:
 1 the machine; 2 doubled indicators; 3 pairing theorem, mirror rule, lazy keys; 4 Prop 3.1 (September, N);
-5 Prop 3.1 (October, L); 6 notches (Prop 5.7, Remark 5.8); 7 middle rotor from turnovers (Prop 5.12);
-8 the twist p (Def 5.14, Prop 5.15); 9 L's twist and the reflector (Prop 5.9 in October); 10 the candidates and
-the test message (Prop 5.2). `engine/recovery/pipeline.js` runs the whole recovery and is tested on Enigma I.
+5 Prop 3.1 (October, L); 6 notches (Prop 5.3, Remark 5.4); 7 middle rotor from turnovers (Prop 5.5);
+8 the twist p (Method 5.8); 9 L's twist and the reflector (Method 5.6 in October); 10 the candidates and
+the test message (Theorem 5.1(b)). `engine/recovery/pipeline.js` runs the whole recovery and is tested on Enigma I.
 
 Every chapter opens as a guided journey (`site/lib/lesson.js`, `site/lessons/`): short cards with predict-then-reveal
 questions and tasks that unlock Continue, built from the chapter's own panels. The original page of each chapter

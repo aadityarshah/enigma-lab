@@ -1,4 +1,4 @@
-// Chapter 7 (Prop 5.12): on turnover days, peel off S, the shifts and N0; the turnover adds one P
+// Chapter 7 (Prop 5.5): on turnover days, peel off S, the shifts and N0; the turnover adds one P
 // inside the middle rotor, so hat2 = chi hat1 chi^-1 with chi = M*^-1 P M*, M* = M P^r.
 import { ALPHABET, mul, shift, cycleString, cycleType, conj, equal } from "../../engine/index.js";
 import { h, clear } from "../lib/svg.js";
@@ -32,7 +32,7 @@ export function mountCh7(root) {
     h("p", { class: "eq", html: `&Acirc;${sub("j1")} = P<sup>y−x</sup>N${sub(0)}P<sup>x</sup>SA${sub("j1")}S<sup>−1</sup>P<sup>−x</sup>N${sub(0)}<sup>−1</sup>P<sup>x−y</sup> = P<sup>−r</sup>M<sup>−1</sup> &middot; (L and R part) &middot; MP<sup>r</sup>` }, p1);
     h("p", { html: `On key j${sub(2)} the middle rotor has turned one more place, which puts one extra P next to M. Moving it outside, just as with N in chapter 4:` }, p1);
     h("p", { class: "eq", html: `&Acirc;${sub("j2")} = &chi; &Acirc;${sub("j1")} &chi;<sup>−1</sup>, &nbsp; &chi; = M*<sup>−1</sup>PM*, &nbsp; M* = MP<sup>r</sup>` }, p1);
-    h("p", { class: "caption", html: `M* is the middle rotor seen through N's unknown twist r. Every turnover day gives one such pair. Prop 5.12 combines them across days, exactly as Prop 3.1 combined neighbouring keys.` }, p1);
+    h("p", { class: "caption", html: `M* is the middle rotor seen through N's unknown twist r. Every turnover day gives one such pair. Prop 5.5 combines them across days, exactly as Prop 3.1 combined neighbouring keys.` }, p1);
     const d1 = h("details", {}, p1);
     h("summary", { text: "Show the peeled permutations" }, d1);
     const pm = h("div", { class: "perms math" }, d1);

@@ -1,4 +1,4 @@
-// Chapter 9 (Prop 5.9 in October): for each N twist r, M is known exactly; two October days with the same
+// Chapter 9 (Method 5.6 in October): for each N twist r, M is known exactly; two October days with the same
 // left position z agree on B(t) only for the right twist t of L. Then t = r + delta, and R drops out.
 import { signal } from "../lib/bus.js";
 import { ALPHABET, mul, shift, equal, Bright, cycleString } from "../../engine/index.js";
@@ -25,7 +25,7 @@ export function mountCh9(root) {
     h("h3", { text: "Back to October" }, p0);
     h("p", { html: `In October the order is (N, M, L): L on the right, M in the middle, N on the left. Pick a value of N's twist r. Then M = P<sup>p</sup>M*${sub(0)}P<sup>−r</sup> is known exactly, and L = P<sup>t</sup>L${sub(0)} is the only rotor with an unknown twist. Peel M and L off an October day's first key:` }, p0);
     h("p", { class: "eq", html: `B(t) = P<sup>z</sup> Q A Q<sup>−1</sup> P<sup>−z</sup>, &nbsp; Q = P<sup>−y</sup>MP<sup>y</sup>P<sup>−x</sup>P<sup>t</sup>L${sub(0)}P<sup>x</sup>S, &nbsp; and with the right t, &nbsp; B(t) = N<sup>−1</sup>P<sup>z</sup>RP<sup>−z</sup>N` }, p0);
-    h("p", { class: "caption", html: `Two October days with the same left position z but different middle positions y must agree for the right t (Prop 5.9, case d = 0). Days used: (z, y, x) = (${two[0].dd.sets[0].join(", ")}) and (${two[1].dd.sets[0].join(", ")}).` }, p0);
+    h("p", { class: "caption", html: `Two October days with the same left position z but different middle positions y must agree for the right t (Method 5.6, case d = 0). Days used: (z, y, x) = (${two[0].dd.sets[0].join(", ")}) and (${two[1].dd.sets[0].join(", ")}).` }, p0);
 
     const p1 = h("div", { class: "panel" }, root);
     h("h3", { text: "Pick r, find t" }, p1);

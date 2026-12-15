@@ -1,4 +1,4 @@
-// Chapter 10 (Prop 5.2): one machine for each r, all reproducing every day of both months.
+// Chapter 10 (Theorem 5.1(b)): one machine for each r, all reproducing every day of both months.
 // A third rotor order, as in the manual's test message, picks the real one.
 import { signal } from "../lib/bus.js";
 import { ALPHABET, Enigma, fromString, toString, equal, cycleString } from "../../engine/index.js";
@@ -20,7 +20,7 @@ export function mountCh10(root) {
 
     const p0 = h("div", { class: "panel" }, root);
     h("h3", { text: `${n} machines` }, p0);
-    h("p", { class: "caption", html: `Each value of r gives N, M, L and R. Prop 5.2 says these all produce the same letter involutions on every September and October day: turning N by r is undone by turning M, L and R to match, in both rotor orders at once. Check them against all ${all.length} days we used.` }, p0);
+    h("p", { class: "caption", html: `Each value of r gives N, M, L and R. Theorem 5.1(b) says these all produce the same letter involutions on every September and October day: turning N by r is undone by turning M, L and R to match, in both rotor orders at once. Check them against all ${all.length} days we used.` }, p0);
     const wrap = h("div", { class: "scroll-x" }, p0);
     const tbl = h("table", { class: "cands" }, wrap);
     const hd = h("tr", {}, tbl);
@@ -48,7 +48,7 @@ export function mountCh10(root) {
     const p1 = h("div", { class: "panel" }, root);
     h("h3", { text: "The test message" }, p1);
     const ord = T.order.join(", ");
-    h("p", { class: "caption", html: `The 1930 operating manual printed a worked example: rotor order, settings, plaintext and ciphertext. Here is the hidden machine's version. Its rotor order is a third one, (${ord}), neither September's nor October's, so the cancellation behind Prop 5.2 no longer works. Type the plaintext on every candidate.` }, p1);
+    h("p", { class: "caption", html: `The 1930 operating manual printed a worked example: rotor order, settings, plaintext and ciphertext. Here is the hidden machine's version. Its rotor order is a third one, (${ord}), neither September's nor October's, so the cancellation behind Theorem 5.1(b) no longer works. Type the plaintext on every candidate.` }, p1);
     h("p", { class: "ui", html: `Order (${ord}); rings ${T.ring.map((v) => ALPHABET[v]).join("")}, windows ${T.ground.map((v) => ALPHABET[v]).join("")}, plugboard <code>${cycleString(T.S)}</code><br>Plaintext <code>${T.plain}</code><br>Ciphertext <code>${T.cipher}</code>` }, p1);
     const go = h("button", { class: "primary", text: "Type it on every machine" }, h("div", { class: "row" }, p1));
     const verdict = h("div", { class: "ui", style: "margin-top:0.5rem" }, p1);

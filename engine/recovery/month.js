@@ -28,7 +28,7 @@ export function dayData(phys, day) {
   return { As, sets, start };
 }
 
-// ---- Prop 5.7: the kappa test --------------------------------------------------------------
+// ---- Prop 5.3: the kappa test --------------------------------------------------------------
 // X_i computed as if only the right rotor moved; holds[n-1] says whether X_(n+1) = kappa X_n kappa^-1.
 export function kappaTest(As, S, x, kappa) {
   const Xs = peel(As, S, x);
@@ -44,7 +44,7 @@ export function notchesFromTest(holds, ground, n) {
   return out;
 }
 
-// ---- Prop 5.12: the middle rotor up to twist from turnover days ---------------------------
+// ---- Prop 5.5: the middle rotor up to twist from turnover days ---------------------------
 // For a day whose turnover happens at key j2 (j1 = j2 - 1), with settings (z, y, x) at key j1:
 //   hat1 = P^(y-x) N0 P^x S A_j1 S^-1 P^-x N0^-1 P^(x-y)
 //   hat2 = P^(y-x) N0 P^(x+1) S A_j2 S^-1 P^-(x+1) N0^-1 P^(x-y)
@@ -67,7 +67,7 @@ export function chiStages(hatPairs) {
   return { pairs, first, all, nCycles: all.filter((c) => cycles(c).length === 1) };
 }
 
-// ---- Def 5.14 / Prop 5.15: the twist p ----------------------------------------------------
+// ---- Def 5.14 / Method 5.8: the twist p ----------------------------------------------------
 // B(p) = K0 A K0^-1 with K0 = P^-z L0 P^(z-y+p) M0 P^(y-x) N0 P^x S, using A = A_1 and the settings
 // after the first key press. With the right p, B(p) = P^-t R P^t on every day.
 export function Bstar(p, A, S, L0, M0, N0, set) {
@@ -77,7 +77,7 @@ export function Bstar(p, A, S, L0, M0, N0, set) {
   return mul(K0, A, inv(K0));
 }
 
-// ---- Prop 5.9 in October: the twist t of L, for a given middle rotor M ----------------------
+// ---- Method 5.6 in October: the twist t of L, for a given middle rotor M ----------------------
 // October order (N, M, L): B(t) = P^z Q A Q^-1 P^-z with Q = P^-y M P^y P^-x P^t L0 P^x S.
 // With the right t, B(t) = N^-1 P^z R P^-z N, which is the same on two days with equal z.
 export function Bright(t, A, S, M, L0, set) {

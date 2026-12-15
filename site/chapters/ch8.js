@@ -1,4 +1,4 @@
-// Chapter 8 (Def 5.14, Prop 5.15): with N0, L0 and M*0 known, peel everything off the first key of a day.
+// Chapter 8 (Method 5.8): with N0, L0 and M*0 known, peel everything off the first key of a day.
 // B(p) = P^-z L0 P^(z-y+p) M*0 P^(y-x) N0 P^x S A S^-1 (...)^-1 P^z equals P^-t R P^t for the right p,
 // so it is the same on two days with different z. Wrong p gives different results.
 import { signal } from "../lib/bus.js";

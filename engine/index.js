@@ -6,6 +6,7 @@ export { ROTORS, NOTCHES, REFLECTORS } from "./wirings.js";
 export { conjugators, centralizerSize } from "./recovery/conjugators.js";
 export { peel, products, kappaStages, rotorFromKappa } from "./recovery/prop31.js";
 export { productFromTraffic, pairCycles, involutionFromAlignment, alignmentFor, factors } from "./recovery/pairing.js";
+export { chainsOf, completions, involutionCandidates, countCandidates, survivors, isFactorisation } from "./recovery/involutions.js";
 export { ORDERS, dayMachine, dayData, kappaTest, notchesFromTest, hats, chiStages, Bstar, Bright, reflectorFrom } from "./recovery/month.js";
 export { recoverMiddleFixed, reproduces } from "./recovery/pipeline.js";
 export { Notebook, STATUSES } from "./notebook/notebook.js";
