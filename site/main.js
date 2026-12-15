@@ -17,10 +17,9 @@ import { mountCh8 } from "./chapters/ch8.js";
 import { mountCh9 } from "./chapters/ch9.js";
 import { mountCh10 } from "./chapters/ch10.js";
 import { mountExplore } from "./chapters/explore.js";
-import { mountNotebookPage } from "./chapters/notebook.js";
 
 const mounts = {
-  story: () => {}, perm: () => {}, formal: () => {}, math: mountExplore, nbk: mountNotebookPage,
+  story: () => {}, perm: () => {}, formal: () => {}, math: mountExplore, nbk: () => {},
   ch1: mountCh1, ch2: mountCh2, ch3: mountCh3,
   ch4: (el) => mountRotorChapter(el, { month: "sep" }),
   ch5: (el) => mountRotorChapter(el, { month: "oct" }),
@@ -38,7 +37,7 @@ const ENVS = [
   { n: "II", name: "Reconstruct", pages: ["ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "ch10"],
     blurb: "Recover the rotor wirings from doubled indicators, one proposition of the paper at a time. The day keys are known, and the worked case is the middle rotor fixed between the two months." },
   { n: "III", name: "Explore", pages: ["math", "nbk"],
-    blurb: "A permutation lab, and a notebook that runs the whole recovery cell by cell, with the code of every cell." },
+    blurb: "A permutation lab, and a real Jupyter notebook that runs the whole recovery in Python." },
   { n: "IV", name: "Challenge", pages: ["challenge"], planned: true,
     blurb: "An unknown machine and its intercepts. The recovery is yours." },
 ];

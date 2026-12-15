@@ -438,3 +438,10 @@ body:has(#home.show) footer { display: block; }
 .xp-rings { margin-top: var(--sp-3); }
 input.xp-in { background-image: none; padding-right: var(--sp-3); }
 .xp-head h3::before, .xp-head h3::after { content: none; }
+
+/* Notebook page: links to the real Jupyter notebook and a preview of it. */
+.nbk-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-4) 0 var(--sp-3); }
+.nbk-btn { display: inline-block; padding: .55rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; font: 500 1rem var(--sans); background: var(--card); }
+.nbk-btn:hover { border-color: var(--accent); }
+.nbk-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.nbk-frame { display: block; width: 100%; height: min(78vh, 900px); margin-top: var(--sp-3); border: 1px solid var(--line); border-radius: 8px; background: #fff; }

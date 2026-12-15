@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="site/style/tokens.css">
 <link rel="stylesheet" href="site/style/widgets.css">
 <link rel="stylesheet" href="site/style/shell.css">
-<link rel="stylesheet" href="site/style/nbpage.css">
 <link rel="icon" href="data:,">
 </head>
 <body>
@@ -135,10 +134,16 @@
     <div class="mount" id="mexplore"></div>
   </section>
 
-  <section class="page" id="nbk" data-title="Notebook" data-blurb="The whole recovery as a notebook: from indicators to the rotors, the reflector and the notches, with the code of every cell.">
+  <section class="page" id="nbk" data-title="Notebook" data-blurb="A real Jupyter notebook of the whole recovery, in plain Python. Open it in Colab or download it.">
     <header class="ch-head"><p class="kicker">Explore</p><h2>Notebook</h2></header>
-    <p class="lede">Run the whole recovery cell by cell, from intercepted indicators to the finished machine. Every cell has its code underneath: open it to see exactly what runs.</p>
-    <div class="mount" id="mnotebook"></div>
+    <p class="lede">The whole recovery as a real Jupyter notebook: from intercepted indicators to the rotors, the reflector and the notches, on two simulated months. Run it, change it, break it.</p>
+    <div class="nbk-actions">
+      <a class="nbk-btn primary" href="https://colab.research.google.com/github/aadityarshah/enigma-lab/blob/main/notebooks/enigma-recovery.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+      <a class="nbk-btn" href="notebooks/enigma-recovery.ipynb" download>Download the .ipynb</a>
+      <a class="nbk-btn" href="notebooks/enigma-recovery.html" target="_blank" rel="noopener">Preview on its own page</a>
+    </div>
+    <p class="caption">Colab runs it in your browser with nothing to install. To run it on your own computer: <code>pip install notebook</code>, then <code>jupyter notebook enigma-recovery.ipynb</code>. It uses only the Python standard library. The preview below is the notebook as last run.</p>
+    <iframe class="nbk-frame" src="notebooks/enigma-recovery.html" title="The notebook, as last run" loading="lazy"></iframe>
   </section>
 
   <section class="page stub" id="challenge" data-title="Unknown machine" data-blurb="Planned: recover an unknown machine yourself.">
