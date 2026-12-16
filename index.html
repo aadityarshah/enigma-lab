@@ -1,165 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enigma Lab</title>
-<link rel="preload" href="site/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="site/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/style/tokens.css">
-<link rel="stylesheet" href="site/style/widgets.css">
-<link rel="stylesheet" href="site/style/shell.css">
-<link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Locked Box: how Enigma was opened</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<button class="skip" id="skip">Skip to content</button>
-<button class="menubtn" id="menubtn" aria-label="Open contents">&#9776; <span id="where">Contents</span></button>
-<aside class="rail" id="side" aria-label="Contents">
-  <div class="rail-top">
-    <a class="brand" href="#" aria-label="Enigma Lab, home">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><circle cx="16" cy="16" r="8.5"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 2.5v5M16 24.5v5M2.5 16h5M24.5 16h5" stroke-width="1.2"/></svg>
-      <span class="brand-text"><b>Enigma Lab</b><small>Interactive</small></span>
-    </a>
-    <button class="collapse" id="collapse" title="Collapse the sidebar" aria-label="Collapse the sidebar">&#10094;</button>
-  </div>
-  <nav class="rail-nav" id="nav" aria-label="Chapters"></nav>
-  <div class="rail-foot">
-    <a class="rail-portfolio" href="https://aadityarshah.github.io/">&larr; aadityarshah.github.io</a>
-    <div class="switch" role="group" aria-label="Alphabet size">
-      <button data-n="10" data-label="10 letters" class="on">10 letters</button>
-      <button data-n="26" data-label="26 letters">26 letters</button>
-    </div>
-    <button class="themebtn" id="theme" title="Switch theme">Auto</button>
-  </div>
-</aside>
-<div class="scrim" id="scrim"></div>
+  <header>
+    <button id="menu" type="button" aria-haspopup="dialog">☰ <span>chapters</span></button>
+    <p id="where"></p>
+  </header>
 
-<main id="content" tabindex="-1">
-  <section class="page" id="home">
-    <div class="hero">
-      <div>
-        <p class="kicker">An interactive laboratory</p>
-        <h1>Recovering Enigma rotor wirings</h1>
-        <p class="lede">How the rotor wirings of Enigma can be recovered from traffic alone, step by step, on a machine hidden in your browser.</p>
-        <p class="cta-row"><a class="cta" id="cta" href="#story">Begin with the problem &rarr;</a></p>
-      </div>
-    </div>
-    <div class="envs" id="envs"></div>
-    <div class="home-foot">
-      <details class="refbox"><summary>All sources</summary><ul class="reflist" id="allrefs"></ul></details>
-    </div>
-  </section>
+  <dialog id="contents" aria-label="Chapters">
+    <h2>The Locked Box</h2>
+    <ol id="chapters"></ol>
+    <button id="close" type="button">close ✕</button>
+    <button id="forget" type="button">start over ↺</button>
+  </dialog>
 
-  <section class="page chapter" id="story" data-title="The problem" data-blurb="A stream of letters, a hidden machine, and a mistake that leaks.">
-    <header class="ch-head"><p class="kicker">Act I &middot; The problem</p><h2>The problem</h2></header>
-    <p class="lede">A story in six short cards: what you hold, what you want, and the mistake that gives it away.</p>
-    <div class="mount" id="m-story"></div>
-  </section>
+  <main id="sheet" aria-live="polite"></main>
 
-  <section class="page chapter" id="perm" data-title="The mathematics" data-blurb="Permutations, composition, cycles, involutions, conjugation and the pairing fact.">
-    <header class="ch-head"><p class="kicker">Act II &middot; The mathematics</p><h2>The mathematics</h2></header>
-    <p class="lede">Everything the solution uses, built up one idea at a time.</p>
-    <div class="mount" id="m-perm"></div>
-  </section>
+  <footer>
+    <button id="sound" type="button" aria-pressed="false">♪ sound off</button>
+    <nav id="progress" aria-label="Pages in this chapter"></nav>
+    <span id="steps">
+      <button id="back" type="button">← back</button>
+      <button id="forward" type="button">next →</button>
+    </span>
+  </footer>
 
-  <section class="page chapter" id="ch1" data-title="The machine" data-blurb="Type on an Enigma and watch the current and the formula.">
-    <header class="ch-head"><p class="kicker">Act III &middot; The machine</p><h2>The machine</h2></header>
-    <p class="lede">Type, and watch the current. Every key gets its own permutation.</p>
-    <div class="mount" id="m1"></div>
-  </section>
-
-  <section class="page chapter" id="formal" data-title="The problem, exactly" data-blurb="A key press as a permutation, with what is given, sought and assumed.">
-    <header class="ch-head"><p class="kicker">Act III &middot; Formalising</p><h2>The problem, exactly</h2></header>
-    <p class="lede">Now the machine is a product of permutations, and the question can be stated without the story.</p>
-    <div class="mount" id="m-formal"></div>
-  </section>
-
-  <section class="page chapter" id="ch2" data-title="Doubled indicators" data-blurb="A day's traffic builds three products without a single key.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Doubled indicators</h2></header>
-    <p class="lede">Keys were typed twice. That leaks three products, without knowing any key.</p>
-    <div class="mount" id="m2"></div>
-  </section>
-
-  <section class="page chapter" id="ch3" data-title="Products to involutions" data-blurb="Pairing theorem, mirror rule, and lazy keys give A₁…A₆.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Products to involutions</h2></header>
-    <p class="lede">Pull each product apart into its two involutions.</p>
-    <div class="mount" id="m3"></div>
-  </section>
-
-  <section class="page chapter" id="ch4" data-title="Right rotor up to twist" data-blurb="Prop 3.1: peel, hunt for κ, and meet the twist.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The right rotor, up to twist</h2></header>
-    <p class="lede">One quiet day is enough to find the right rotor, up to one thing no message can reveal.</p>
-    <div class="mount" id="m4"></div>
-  </section>
-
-  <section class="page chapter" id="ch5" data-title="October" data-blurb="New rotor order: L is on the right now.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>October</h2></header>
-    <p class="lede">New rotor order, same method: now L is on the right.</p>
-    <div class="mount" id="m5"></div>
-  </section>
-
-  <section class="page chapter" id="ch6" data-title="Finding the notches" data-blurb="Prop 5.3: where the κ test breaks, the middle rotor moved.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Finding the notches</h2></header>
-    <p class="lede">The &kappa; test breaks where the middle rotor turned.</p>
-    <div class="mount" id="m6"></div>
-  </section>
-
-  <section class="page chapter" id="ch7" data-title="Middle rotor" data-blurb="Prop 5.5: a turnover is the middle rotor's only appearance.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The middle rotor</h2></header>
-    <p class="lede">A turnover is the middle rotor's one appearance.</p>
-    <div class="mount" id="m7"></div>
-  </section>
-
-  <section class="page chapter" id="ch8" data-title="Fixing the twist p" data-blurb="Method 5.8: only one twist makes two days agree.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Fixing the twist p</h2></header>
-    <p class="lede">Only one twist p makes two days agree.</p>
-    <div class="mount" id="m8"></div>
-  </section>
-
-  <section class="page chapter" id="ch9" data-title="Right twist and reflector" data-blurb="Method 5.6: October ties L's twist to N's, and R drops out.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>Right twist and reflector</h2></header>
-    <p class="lede">October fixes L's twist, and the reflector is what is left.</p>
-    <div class="mount" id="m9"></div>
-  </section>
-
-  <section class="page chapter" id="ch10" data-title="The last ambiguity" data-blurb="Theorem 5.1(b): many machines, one test message.">
-    <header class="ch-head"><p class="kicker">Act IV &middot; The solution</p><h2>The last ambiguity</h2></header>
-    <p class="lede">One twist, r, is still free, and no amount of September or October traffic can fix it. Only an outside fact can.</p>
-    <div class="mount" id="m10"></div>
-  </section>
-
-  <section class="page" id="math" data-title="Permutation lab" data-blurb="Two permutations of your own: compose them, read off the cycles, conjugate.">
-    <header class="ch-head"><p class="kicker">Explore</p><h2>Permutation lab</h2></header>
-    <p class="lede">Type two permutations, A and B, and see what combining them does.</p>
-    <div class="mount" id="mexplore"></div>
-  </section>
-
-  <section class="page" id="nbk" data-title="Notebook" data-blurb="A real Jupyter notebook of the whole recovery, in plain Python. Open it in Colab or download it.">
-    <header class="ch-head"><p class="kicker">Explore</p><h2>Notebook</h2></header>
-    <p class="lede">The whole recovery as a real Jupyter notebook: from intercepted indicators to the rotors, the reflector and the notches, on two simulated months. Run it, change it, break it.</p>
-    <div class="nbk-actions">
-      <a class="nbk-btn primary" href="https://colab.research.google.com/github/aadityarshah/enigma-lab/blob/main/notebooks/enigma-recovery.ipynb" target="_blank" rel="noopener">Open in Colab</a>
-      <a class="nbk-btn" href="notebooks/enigma-recovery.ipynb" download>Download the .ipynb</a>
-      <a class="nbk-btn" href="notebooks/enigma-recovery.html" target="_blank" rel="noopener">Preview on its own page</a>
-    </div>
-    <p class="caption">Colab runs it in your browser with nothing to install. To run it on your own computer: <code>pip install notebook</code>, then <code>jupyter notebook enigma-recovery.ipynb</code>. It uses only the Python standard library. The preview below is the notebook as last run.</p>
-    <iframe class="nbk-frame" src="notebooks/enigma-recovery.html" title="The notebook, as last run" loading="lazy"></iframe>
-  </section>
-
-  <section class="page stub" id="challenge" data-title="Unknown machine" data-blurb="Planned: recover an unknown machine yourself.">
-    <p class="kicker">Challenge</p>
-    <h2>Independent challenge</h2>
-    <span class="status">Planned</span>
-    <p class="lede">An unknown machine, its day keys and its intercepts, and the recovery left to you.</p>
-    <p>It will give hints on request and check your answer, without showing the solution. It will start from the worked case of the reconstruction chapters: day keys are given, and the middle rotor stays in the middle position between the two months. It is not built yet.</p>
-  </section>
-</main>
-
-<footer>
-  <p>Accompanies <em>Determining Rotor Wirings</em> (Aaditya Shah and Jonah Weinbaum, 2026). The attack on doubled
-    indicators is Rejewski's, and the wiring-recovery steps follow the paper's reconstruction, with Method 5.8 following
-    Vázquez and Jiménez-Seral (2018).</p>
-</footer>
-<script type="module" src="site/main.js"></script>
+  <noscript>This story needs JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
