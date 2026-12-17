@@ -59,69 +59,82 @@ const swaps = (perm) => cycles(perm).map((c) => `<span>${c.map((i) => ABC[i]).jo
 
 /* ---------- scenes ---------- */
 
-// 1. Strip away everything already known.
+// 1. Strip away everything already known. The line before stays in view, so each step can be checked.
+const two = (lines, step) => lines.slice(Math.max(0, step - 1), step + 1)
+  .map((l, i, shown) => `<span class="${i < shown.length - 1 ? 'before' : ''}">${l}</span>`).join('');
+
 function peel(next) {
   let step = 0;
-  const line = math('', 'equation');
+  const line = math('', 'equation steps');
   const says = p('You know all of <i>A</i><sub>1</sub>, the machine at the first press. Much of what it is made of is on the day key. <b>Peel that off.</b>');
   const onward = locked('Compare two presses →', next);
   const known = (html) => `<span class="known-part">${html}</span>`;
-  const middle = '<span class="phi">Φ</span>';
+  const theta = '<span class="theta">θ</span>';
   const turned = '<i>N<sub>x</sub></i>';
-  const forms = [
-    () => `<i>A</i><sub>1</sub> = ${known(`<i>S</i>${inverse}`)} ${turned}${inverse} ${middle} ${turned} ${known('<i>S</i>')}`,
-    () => `<i>S A</i><sub>1</sub> <i>S</i>${inverse} = ${turned}${inverse} ${middle} ${turned}`,
-    () => `<i>X</i><sub>1</sub> = <i>N</i>${inverse} (<i>P<sup>x</sup></i> ${middle} <i>P</i><sup>−x</sup>) <i>N</i>`,
+  const N = '<i>N</i>', up = '<i>P<sup>x</sup></i>', down = '<i>P</i><sup>−x</sup>';
+  const inside = `${N}${inverse} (${up} ${theta} ${down}) ${N}`;
+  const LINES = [
+    `<i>A</i><sub>1</sub> = ${known(`<i>S</i>${inverse}`)} ${turned}${inverse} ${theta} ${turned} ${known('<i>S</i>')}`,
+    `<i>S A</i><sub>1</sub> <i>S</i>${inverse} = ${turned}${inverse} ${theta} ${turned}`,
+    `<i>S A</i><sub>1</sub> <i>S</i>${inverse} = ${known(down)} ${N}${inverse} ${up} ${theta} ${down} ${N} ${known(up)}`,
+    `${up} (<i>S A</i><sub>1</sub> <i>S</i>${inverse}) ${down} = ${inside}`,
+    `<i>X</i><sub>1</sub> = ${inside}`,
   ];
-  const TEXT = [
-    'The cables <i>S</i> are on the day key. Undo them on both sides.',
-    'The day key also gives <i>x</i> = <i>g</i> − <i>r</i>. So undo the shifts inside <i>N<sub>x</sub></i> = <i>P</i><sup>−x</sup> <i>N P<sup>x</sup></i> too. What is left we call <i>X</i><sub>1</sub>, and you can <b>work it out</b>.',
+  const STEPS = [
+    ['Peel off the cables', 'The cables <i>S</i> are on the day key. Undo them on both sides.'],
+    ['Write out the turned wheel', `A turned wheel is shift, wire, shift back: ${turned} = ${down} ${N} ${up}. Write that in, both times.`],
+    ['Peel off the shifts', 'The day key also gives <i>x</i> = <i>g</i> − <i>r</i>. So the two outer shifts are known: undo them on both sides.'],
+    ['Name the left side', 'Everything on the left is known, so you can work it out. Call it <b><i>X</i><sub>1</sub></b>.'],
   ];
-  const button = choice('Peel off the cables', () => {
-    says.innerHTML = TEXT[step++];
-    button.textContent = 'Peel off the shifts';
+  const button = choice(STEPS[0][0], () => {
+    says.innerHTML = STEPS[step++][1];
     sound.click();
     paint();
-    if (step === 2) { button.remove(); unlock(onward); }
+    if (step === STEPS.length) { button.remove(); unlock(onward); }
+    else button.textContent = STEPS[step][0];
   });
-  const paint = () => { line.innerHTML = forms[step](); };
+  const paint = () => { line.innerHTML = two(LINES, step); };
   paint();
   return [h('h2', {}, 'Peel off what you know'), line,
-    p('<span class="phi">Φ</span> is everything left of the right wheel: <i>M</i>, <i>L</i> and the mirror. No turnover happened in these six presses, so they stood still.'),
+    p('<span class="theta">θ</span> is everything left of the right wheel: <i>M</i>, <i>L</i> and the mirror. No turnover happened in these six presses, so they stood still.'),
     button, says, onward];
 }
 
 // 2. One press later, only the right wheel has moved.
 function neighbours(next) {
   let step = 0;
-  const line = math('', 'equation');
+  const line = math('', 'equation steps');
   const says = p('Now the second press. Only one thing has changed: the right wheel stands one step further.');
   const list = h('div', { class: 'slip compact' });
   const onward = locked('Find κ →', next);
-  const show = () => list.replaceChildren(...X.slice(0, step >= 2 ? 3 : 2).map((x, i) =>
+  const show = () => list.replaceChildren(...X.slice(0, step >= 3 ? 3 : 2).map((x, i) =>
     h('div', { class: 'swaps', html: `<b><i>X</i><sub>${i + 1}</sub></b> ${swaps(x)}` })));
+  const N = '<i>N</i>', P = '<i>P</i>';
+  const bracket = '(<i>P<sup>x</sup></i> <span class="theta">θ</span> <i>P</i><sup>−x</sup>)';
   const LINES = [
-    '<i>X</i><sub>1</sub> = <i>N</i><sup>−1</sup> (Ψ) <i>N</i>',
-    '<i>X</i><sub>2</sub> = <i>N</i><sup>−1</sup> (<i>P</i> Ψ <i>P</i><sup>−1</sup>) <i>N</i>',
-    '<i>X</i><sub>2</sub> = κ <i>X</i><sub>1</sub> κ<sup>−1</sup>, &nbsp; κ = <i>N</i><sup>−1</sup> <i>P N</i>',
+    `<i>X</i><sub>1</sub> = ${N}${inverse} ${bracket} ${N}`,
+    `<i>X</i><sub>2</sub> = ${N}${inverse} ${P} ${bracket} ${P}${inverse} ${N}`,
+    `<i>X</i><sub>2</sub> = (${N}${inverse} ${P} ${N}) <i>X</i><sub>1</sub> (${N}${inverse} ${P}${inverse} ${N})`,
+    `<i>X</i><sub>2</sub> = κ <i>X</i><sub>1</sub> κ${inverse}, &nbsp; κ = ${N}${inverse} <i>P N</i>`,
   ];
-  const TEXT = [
-    'The middle is the same as before, renamed by one step of <i>P</i>.',
-    'Seen from outside the wheel, that one step is a renaming. Call it <b>κ</b>. The unknown middle has <b>dropped out</b>, and the same κ takes <i>X</i><sub>2</sub> to <i>X</i><sub>3</sub>.',
+  const STEPS = [
+    ['Press once more', 'The bracket is the same as before, with one more <i>P</i> on each side.'],
+    ['Look for <i>X</i><sub>1</sub>', `Slip <i>N N</i>${inverse} (which does nothing) in on both sides of the bracket. The middle is now exactly <i>X</i><sub>1</sub>.`],
+    ['Name the rest', 'Call the outer part <b>κ</b>. The unknown θ has <b>dropped out</b>, and the same κ takes <i>X</i><sub>2</sub> to <i>X</i><sub>3</sub>.'],
   ];
-  const button = choice('Next step', () => {
-    says.innerHTML = TEXT[step++];
+  const button = choice(STEPS[0][0], () => {
+    says.innerHTML = STEPS[step++][1];
     sound.click();
     paint();
-    if (step === 2) { button.remove(); unlock(onward); }
+    if (step === STEPS.length) { button.remove(); unlock(onward); }
+    else button.innerHTML = STEPS[step][0];
   });
   function paint() {
-    line.innerHTML = LINES[step];
+    line.innerHTML = two(LINES, step);
     show();
   }
   paint();
-  return [h('h2', {}, 'One press later'), line,
-    math('Ψ = <i>P</i><sup>x</sup> Φ <i>P</i><sup>−x</sup>, the middle as press 1 sees it'), says, list, button, onward];
+  return [h('h2', {}, 'One press later'), line, says, list, button, onward];
 }
 
 // 3. The renaming puzzle from chapter 2, at full size.

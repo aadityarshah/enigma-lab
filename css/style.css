@@ -7,6 +7,8 @@
   --red: #a8321f;
   --type: 'Special Elite', 'Courier New', monospace;
   --book: 'Libre Caslon Text', Georgia, serif;
+  /* Speckle for paper and wood, drawn here so there is no image file. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,7 +21,13 @@ body {
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  background: var(--desk) repeating-linear-gradient(92deg, transparent 0 38px, rgb(80 50 20 / .06) 38px 41px);
+  /* A wooden desk under a lamp: darker edges, plank joints, then grain. */
+  background:
+    radial-gradient(ellipse 90% 75% at 50% 35%, rgb(255 228 170 / .28), transparent 55%, rgb(45 25 8 / .5)),
+    repeating-linear-gradient(90deg, transparent 0 158px, rgb(55 32 12 / .28) 158px 160px, rgb(255 230 190 / .18) 160px 161px),
+    repeating-linear-gradient(91deg, transparent 0 17px, rgb(80 48 20 / .08) 17px 19px, transparent 19px 43px, rgb(80 48 20 / .05) 43px 47px),
+    var(--grain),
+    var(--desk);
   color: var(--ink);
   font: 1.06rem/1.55 var(--book);
 }
@@ -28,11 +36,11 @@ body {
 #sheet {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden auto;
   width: min(62rem, 100% - 20px);
   margin: 0 auto 10px;
   padding: 1.2rem clamp(16px, 4vw, 3rem) 1.4rem;
-  background: var(--paper) radial-gradient(ellipse at center, transparent 60%, rgb(140 100 50 / .14));
+  background: radial-gradient(ellipse at center, transparent 60%, rgb(140 100 50 / .16)), var(--grain), var(--paper);
   box-shadow: 0 6px 24px rgb(50 30 10 / .35);
   border-radius: 3px;
   text-align: center;
@@ -202,7 +210,7 @@ svg text { font-family: var(--type); fill: var(--ink); text-anchor: middle; }
 
 /* The first wheel. */
 .known-part { color: var(--faded); border-bottom: 2px dotted var(--faded); }
-.phi { color: var(--red); }
+.theta { color: var(--red); } .steps span.before, .steps span.before .theta { color: var(--faded); } .steps > span { display: block; }
 .scene > .clues { font: .82rem/1.45 var(--type); word-break: break-all; }
 .scene > .renaming { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; width: 100%; max-width: 28rem; font-family: var(--type); }
 .renaming span { display: flex; flex-direction: column; background: var(--card); line-height: 1.2; font-size: .85rem; color: var(--faded); }
@@ -253,7 +261,14 @@ svg text { font-family: var(--type); fill: var(--ink); text-anchor: middle; }
 .shapes .math { margin: 0; }
 .shapes small { color: var(--faded); }
 @media (min-width: 561px) { .shapes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } }
-.recap { text-align: left; padding-left: 1.6em; }
+/* The last page: one line for each idea, ruled like an index card. */
+.slip.recap { text-align: left; list-style: none; padding: 4px 16px; }
+.recap li { display: grid; grid-template-columns: 1.3em 1fr; padding: .4rem 0; text-wrap: pretty; }
+.recap li + li { border-top: 1px dashed rgb(60 40 20 / .28); }
+.recap li::before { content: '◆'; color: var(--red); font-size: .7em; line-height: 2.15; }
+.recap li > span { display: block; }
+/* Stamped across the corner of the card, landing after the list has arrived. */
+.scene > .stamp.sealed { align-self: center; margin: -1.6rem 0 .5rem; translate: min(7rem, 11vw) 0; font-size: min(1.15rem, 4vw); position: relative; background: rgb(251 246 232 / .82); animation: thud .35s .9s cubic-bezier(.2, 1.6, .4, 1) both; }
 .years { display: flex; gap: 8px; justify-content: center; }
 
 /* Tappable drawings */

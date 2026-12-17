@@ -48,7 +48,7 @@ function months(next) {
     { month: 'September', wheel: 'III', ...winner(SEPT, RING_S, R.kappaN) },
     { month: 'October', wheel: 'I', ...winner(OCT, RING_O, R.kappaL) },
   ];
-  const says = p('A German sold the French the day keys of two months, and Poland got them. The wheels are listed left, middle, right. <b>Tap each month.</b>');
+  const says = p('In 1932 Rejewski had the real keys for two months, from a German spy. The wheels are listed left, middle, right. <b>Tap each month.</b>');
   const onward = locked('Now wheel II →', next);
   const done = new Set();
   const cards = [['September', ['I', 'II', 'III']], ['October', ['III', 'II', 'I']]].map(([month, order], m) => {
@@ -69,8 +69,9 @@ function months(next) {
     });
     return card;
   });
-  return [h('h2', {}, 'Two months of traffic'), h('div', { class: 'row months' }, ...cards), says, onward,
-    p('These keys are made up for practice; the real ones do not survive in this form.', 'aside')];
+  return [h('h2', {}, 'Two months of traffic'),
+    p('We do not have the real data from 1932. So let us work through <b>an example</b>, with keys we made up.'),
+    h('div', { class: 'row months' }, ...cards), says, onward];
 }
 
 const math = (html, cls = '') => h('p', { class: `math ${cls}`, html });
@@ -80,21 +81,21 @@ const inverse = '<sup>−1</sup>';
 function equation(next) {
   let step = 0;
   const line = math('', 'equation');
-  const says = p('Peel the cables and wheel III off one press, and call the rest <i>C</i>. It is wheel II, <i>M</i>, on both sides of an unknown <span class="phi">Ψ</span> (wheel I and the mirror).');
+  const says = p('Peel the cables and wheel III off one press, and call the rest <i>C</i>. It is wheel II, <i>M</i>, on both sides of an unknown <span class="theta">θ</span>, here just wheel I and the mirror.');
   const onward = locked('Solve it →', next);
   const LINES = [
-    `<i>C</i> = <i>M</i>${inverse} <span class="phi">Ψ</span> <i>M</i>`,
-    `<i>D</i> = <i>M</i>${inverse} (<i>P</i> <span class="phi">Ψ</span> <i>P</i>${inverse}) <i>M</i>`,
+    `<i>C</i> = <i>M</i>${inverse} (<i>P<sup>y</sup></i> <span class="theta">θ</span> <i>P</i><sup>−y</sup>) <i>M</i>`,
+    `<i>D</i> = <i>M</i>${inverse} <i>P</i> (<i>P<sup>y</sup></i> <span class="theta">θ</span> <i>P</i><sup>−y</sup>) <i>P</i>${inverse} <i>M</i>`,
     `<i>D</i> = χ <i>C</i> χ${inverse}, &nbsp; χ = <i>M</i>${inverse} <i>P M</i>`,
   ];
   const TEXT = [
-    'Now a turnover: wheel II moves one step. Call the rest <i>D</i>. The same <span class="phi">Ψ</span> is now renamed by <i>P</i>.',
-    `The first line says <span class="phi">Ψ</span> = <i>M C M</i>${inverse}. Put that into the second and <span class="phi">Ψ</span> <b>drops out</b>. You know <i>C</i> and <i>D</i>, so solve for χ. It holds the wheel.`,
+    'Now a turnover: wheel II moves one step. Call the rest <i>D</i>. The same bracket is now renamed by <i>P</i>.',
+    `The first line says the bracket is <i>M C M</i>${inverse}. Put that into the second and <span class="theta">θ</span> <b>drops out</b>. You know <i>C</i> and <i>D</i>, so solve for χ. It holds the wheel.`,
   ];
   const button = choice('The middle wheel steps', () => {
     says.innerHTML = TEXT[step++];
-    button.textContent = 'Remove Ψ';
-    line.innerHTML = LINES[step];
+    button.textContent = 'Remove θ';
+    line.innerHTML = LINES.slice(0, step + 1).join('<br>');
     sound.click();
     if (step === 2) { button.remove(); unlock(onward); }
   });
@@ -126,7 +127,7 @@ function second(next) {
 // 4. The twist of wheel II, from the mirror that never changes.
 function mirror(next) {
   const DAYS = [0, 1, 2];
-  const says = p('Now peel wheel II and wheel I off <i>C</i> as well. Only the mirror is left, and it never changes: the right twist gives the <b>same <i>R</i></b> every day.');
+  const says = p('Now peel wheel II and wheel I off <i>C</i> as well. Only the mirror is left, still turned by one unknown twist. It never changes, so the right twist gives the <b>same <i>B</i>*</b> every day.');
   const onward = locked('The whole machine →', next);
   const table = h('div', { class: 'slip compact mirrors' });
   const all = (t) => DAYS.map((k) => Bstar(t, k));
@@ -146,7 +147,7 @@ function mirror(next) {
       unlock(onward);
     },
   });
-  return [h('h2', {}, 'One mirror for every day'), math(`<i>R</i> = (<i>L M</i>) <i>C</i> (<i>L M</i>)${inverse}`, 'equation'), says, row, table, onward];
+  return [h('h2', {}, 'One mirror for every day'), math(`<i>B</i>* = (<i>L<sub>z</sub> P</i><sup>−y</sup> <i>M</i>*) <i>C</i> (<i>L<sub>z</sub> P</i><sup>−y</sup> <i>M</i>*)${inverse}`, 'equation'), p('<i>M</i>* is wheel II with the twist you are trying.', 'aside'), says, row, table, onward];
 }
 
 // 5. Twenty-six machines fit both months; the manual's message picks one.
