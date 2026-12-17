@@ -27,10 +27,10 @@ function later(next) {
 
 function end() {
   return [h('h2', {}, 'The locked box, opened'),
-    h('ul', { class: 'slip compact recap', html: '<li>Scrambling is a <b>shuffle</b>.</li><li>Renaming keeps the <b>loop shape</b>.</li><li>Sending the key <b>twice</b> gave the shuffles away.</li><li>One step of a wheel is a renaming, so it shows the <b>wiring</b>.</li>' }),
+    h('ul', { class: 'slip compact recap', html: '<li><span>Scrambling is a <b>shuffle</b>.</span></li><li><span>Renaming keeps the <b>loop shape</b>.</span></li><li><span>Sending the key <b>twice</b> gave the shuffles away.</span></li><li><span>One step of a wheel is a renaming, so it shows the <b>wiring</b>.</span></li>' }),
+    h('div', { class: 'stamp thud sealed' }, 'Solved · Warsaw 1932'),
     p('The mathematics was done by Marian Rejewski, at 27, with Jerzy Różycki and Henryk Zygalski beside him.'),
-    p('Others built on their start. It began in Warsaw.'),
-    p('<b>The end.</b> Every chapter stays open in the menu.')];
+    p('<b>Enigma’s story does not end here.</b> It ran on until 1945, and it started with what you just did.')];
 }
 
 export const after = [later, end];
